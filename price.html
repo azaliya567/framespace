@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Цены — FRAMESPACE</title>
+<meta name="description" content="Прозрачные цены на аренду залов фотостудии FRAMESPACE. Калькулятор стоимости, пакеты и акции.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#FDF9E7;--sand:#F8EAD3;--caramel:#D29C6A;--caramel-deep:#A9743F;
+  --ink:#3E3A2D;--muted:#7A7566;--black:#1A1816;
+  --line:rgba(62,58,45,.16);--header-line:#CBD5E1;
+  --glow:rgba(210,156,106,.45);--ease:cubic-bezier(.22,.68,.24,1);
+  --glass:rgba(255,255,255,.72);--glass-border:rgba(255,255,255,.6);
+  --shadow-soft:0 10px 30px rgba(62,58,45,.08);--shadow-deep:0 24px 60px rgba(62,58,45,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:118px;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',sans-serif;font-weight:400;line-height:1.6;color:var(--ink);background:var(--cream);overflow-x:hidden;transition:background-color .4s var(--ease),color .4s var(--ease);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:400}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--caramel);color:#fff}
+
+*{scrollbar-width:thin;scrollbar-color:var(--caramel) rgba(62,58,45,.08)}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:rgba(62,58,45,.06)}
+::-webkit-scrollbar-thumb{background:var(--caramel);border-radius:20px;border:3px solid var(--cream)}
+::-webkit-scrollbar-thumb:hover{background:var(--caramel-deep)}
+:focus-visible{outline:2px solid var(--caramel);outline-offset:3px;border-radius:4px}
+
+body.dark-theme{
+  --cream:#1A1816;--sand:#24211e;--ink:#F4EFE9;--muted:#A09A95;
+  --caramel:#D8A472;--caramel-deep:#C89462;
+  --line:rgba(255,255,255,.15);--header-line:rgba(255,255,255,.09);
+  --glass:rgba(45,41,38,.72);--glass-border:rgba(255,255,255,.08);
+  background:var(--cream);color:var(--ink);
+}
+
+/* ============ ШАПКА ============ */
+header{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:0 max(40px, calc((100% - 1440px) / 2 + 60px));height:80px;
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  background:var(--glass);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--header-line);
+  transition:background .4s,border-color .4s,box-shadow .3s;
+}
+header.scrolled{box-shadow:var(--shadow-soft)}
+body.dark-theme header{background:rgba(26,24,22,.9);border-bottom-color:rgba(255,255,255,.08)}
+
+.logo{
+  font-family:'Playfair Display',serif;font-size:32px;font-weight:400;
+  letter-spacing:-2px;color:var(--ink);flex:none;line-height:1;margin:0;padding:0;border:none;outline:none;box-shadow:none;
+}
+.logo:focus{outline:none}
+.logo:focus-visible{outline:2px solid var(--caramel);outline-offset:4px;border-radius:4px}
+.logo-mark{color:var(--caramel)}
+
+nav ul{display:flex;list-style:none;gap:clamp(8px,1.5vw,20px);align-items:center}
+nav a{
+  text-decoration:none;color:var(--muted);font-size:11px;text-transform:uppercase;
+  letter-spacing:.08em;font-weight:500;transition:color .3s;position:relative;
+  padding-bottom:4px;white-space:nowrap;display:block;
+}
+nav a::after{
+  content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--caramel);
+  border-radius:2px;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease);
+}
+nav a:hover{color:var(--ink)}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+nav a.active{font-weight:600;color:var(--ink)}
+nav a.active::after{transform:scaleX(1)}
+body.dark-theme nav a:hover{color:#F4EFE9}
+body.dark-theme nav a.active{color:var(--caramel)}
+body.dark-theme nav a.active::after{background-color:var(--caramel)}
+
+.header-right{display:flex;align-items:center;gap:12px;flex:none}
+
+.search-box{
+  display:flex;align-items:center;gap:6px;background:#FFFFFF;
+  border:1px solid var(--header-line);border-radius:20px;padding:6px 12px;width:180px;
+  transition:all .35s cubic-bezier(.25,.8,.25,1);
+}
+.search-box:focus-within{width:220px;border-color:var(--caramel);box-shadow:0 0 0 3px rgba(210,156,106,.2)}
+.search-box svg{width:14px;height:14px;flex:none;color:var(--muted)}
+.search-box input{border:none;background:transparent;outline:none;width:100%;font-size:12px;color:var(--ink)}
+.search-box input::placeholder{color:var(--muted)}
+body.dark-theme .search-box{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
+body.dark-theme .search-box input{color:#F4EFE9}
+
+.uiverse-btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--black);color:#FFFFFF;padding:10px 20px;border-radius:24px;
+  text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.4px;z-index:1;white-space:nowrap;
+  transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.uiverse-btn::before{
+  content:'';position:absolute;top:0;left:0;width:0%;height:100%;background:var(--caramel);
+  z-index:-1;transition:width .35s cubic-bezier(.4,0,.2,1);border-radius:24px;
+}
+.uiverse-btn:hover::before{width:100%}
+.uiverse-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(210,156,106,.35)}
+.uiverse-btn:active{transform:scale(.96)}
+body.dark-theme .uiverse-btn{background:#F4EFE9;color:#1A1816}
+body.dark-theme .uiverse-btn:hover{color:#fff}
+
+.theme-switch{position:relative;display:inline-block;width:44px;height:24px;cursor:pointer;flex:none}
+.theme-switch input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;background-color:#E2E8F0;border-radius:30px;transition:.4s}
+.toggle-track::before{
+  content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;
+  background-color:#FFFFFF;border-radius:50%;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .4s;
+  box-shadow:0 2px 5px rgba(0,0,0,.2);z-index:2;
+}
+.theme-switch input:checked + .toggle-track{background-color:#3E3A2D}
+.theme-switch input:checked + .toggle-track::before{transform:translateX(20px);background-color:var(--caramel)}
+
+.menu-toggle{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:36px;height:36px;border:1px solid var(--line);background:transparent;
+  padding:8px;cursor:pointer;flex:none;border-radius:8px;
+}
+.menu-toggle span{display:block;height:1px;width:100%;background:var(--ink);transition:transform .25s}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3px) rotate(-45deg)}
+
+/* ============ HERO ============ */
+main{padding-top:80px}
+
+.breadcrumbs{
+  display:flex;align-items:center;flex-wrap:wrap;gap:9px;list-style:none;
+  font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);
+  padding:44px 60px 0;max-width:1440px;margin:0 auto;
+}
+.breadcrumbs li{display:flex;align-items:center;gap:9px}
+.breadcrumbs a{color:var(--muted);transition:color .3s}
+.breadcrumbs a:hover{color:var(--caramel)}
+.breadcrumbs .sep{opacity:.45;user-select:none}
+.breadcrumbs .current{color:var(--ink);font-weight:600}
+
+.price-hero{padding:26px 60px 70px;text-align:left;max-width:1440px;margin:0 auto}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--caramel);margin-bottom:18px;display:inline-flex;align-items:center;gap:10px}
+.kicker::before,.kicker::after{content:'';width:24px;height:1px;background:var(--caramel)}
+.price-hero h1{font-size:clamp(42px,6vw,78px);line-height:1.02;letter-spacing:-2px;margin-bottom:20px}
+.price-hero h1 em{color:var(--caramel);font-style:italic}
+.price-hero p{font-size:14px;color:var(--muted);max-width:520px;margin:0 auto;line-height:1.8}
+
+/* ============ ПЕРЕКЛЮЧАТЕЛЬ ФОРМАТА ============ */
+.format-switcher{max-width:360px;margin:0 auto 60px;padding:6px;background:var(--sand);border-radius:50px;display:flex;position:relative}
+.format-switcher::before{content:'';position:absolute;top:6px;left:6px;width:calc(50% - 4px);height:calc(100% - 12px);background:var(--ink);border-radius:50px;transition:transform .4s cubic-bezier(.68,-.55,.27,1.55);z-index:1}
+.format-switcher[data-active="1"]::before{transform:translateX(0)}
+.format-switcher[data-active="3"]::before{transform:translateX(100%)}
+.format-btn{flex:1;padding:14px 10px;background:transparent;border:0;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);position:relative;z-index:2;transition:color .3s}
+.format-btn.active{color:var(--cream)}
+body.dark-theme .format-btn.active{color:var(--cream)}
+
+/* ============ СЕТКА ЗАЛОВ ============ */
+.halls-section{padding:0 40px 90px}
+.halls-grid{max-width:1260px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hall-price-card{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 28px;
+  transition:transform .5s cubic-bezier(.23,1,.32,1),box-shadow .5s,border-color .4s;
+  overflow:hidden;cursor:pointer;
+}
+.hall-price-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(135deg,#D29C6A 0%,#C89462 100%);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s;
+}
+.hall-price-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(62,58,45,.12);border-color:var(--caramel)}
+.hall-price-card:hover::before{transform:scaleX(1)}
+.hall-price-card.featured{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.hall-price-card.featured .hall-tag{background:var(--caramel);color:var(--cream)}
+.hall-price-card.featured .hall-price-value,.hall-price-card.featured .hall-price-title{color:var(--cream)}
+.hall-price-card.featured .hall-price-list li{color:#D9D3C7}
+.hall-tag{display:inline-block;padding:5px 12px;background:var(--sand);color:var(--ink);border-radius:20px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px;font-weight:600}
+.hall-price-title{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:6px;color:var(--ink);transition:color .3s}
+.hall-price-subtitle{font-size:11px;color:var(--muted);margin-bottom:22px}
+.hall-price-value{font-family:'Playfair Display',serif;font-size:46px;color:var(--ink);line-height:1;margin-bottom:6px;transition:color .3s}
+.hall-price-value small{font-size:14px;color:var(--muted);font-family:'Inter',sans-serif;font-weight:400}
+.hall-price-list{list-style:none;margin:22px 0;padding-top:22px;border-top:1px solid var(--line)}
+.hall-price-list li{font-size:12px;color:var(--muted);padding:6px 0;display:flex;align-items:center;gap:9px}
+.hall-price-list li::before{content:'✓';color:var(--caramel);font-weight:700;font-size:13px}
+.hall-price-card .uiverse-btn{width:100%;margin-top:8px}
+body.dark-theme .hall-price-card{background:#25221f}
+body.dark-theme .hall-price-card.featured{background:var(--caramel);color:var(--cream)}
+body.dark-theme .hall-price-card.featured .hall-price-value,body.dark-theme .hall-price-card.featured .hall-price-title{color:var(--cream)}
+body.dark-theme .hall-price-card.featured .hall-price-list li{color:#F4EFE9}
+/* ============ КАЛЬКУЛЯТОР ============ */
+.calc-section{background:var(--sand);padding:90px 40px}
+.calc-container{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.calc-heading h2{font-size:clamp(36px,4.5vw,58px);line-height:1.05;letter-spacing:-1.5px;margin-bottom:18px}
+.calc-heading h2 em{color:var(--caramel);font-style:italic}
+.calc-heading p{font-size:13px;color:var(--muted);line-height:1.8;max-width:420px}
+.calc-box{background:#fff;border-radius:28px;padding:36px;box-shadow:0 20px 60px rgba(62,58,45,.08);position:relative;overflow:hidden}
+.calc-box::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,var(--glow) 0%,transparent 60%);opacity:.25;animation:rotate 20s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.calc-row{margin-bottom:22px;position:relative;z-index:2}
+.calc-row label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;font-weight:500}
+.calc-select{position:relative;z-index:2}
+.calc-select select{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--cream);font-size:13px;color:var(--ink);outline:none;transition:border-color .3s}
+.calc-select select:focus{border-color:var(--caramel)}
+.calc-range{width:100%;-webkit-appearance:none;appearance:none;height:6px;background:var(--sand);border-radius:10px;outline:none}
+.calc-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;background:var(--caramel);border-radius:50%;cursor:pointer;box-shadow:0 4px 12px rgba(210,156,106,.5);transition:transform .2s}
+.calc-range::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.calc-range::-moz-range-thumb{width:22px;height:22px;background:var(--caramel);border-radius:50%;cursor:pointer;border:0}
+.range-value{display:inline-block;margin-left:10px;font-family:'Playfair Display',serif;font-size:18px;color:var(--ink)}
+.calc-extras{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.calc-extra{padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:11px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:.25s;background:transparent;color:var(--ink)}
+.calc-extra:hover{border-color:var(--caramel)}
+.calc-extra input{accent-color:var(--caramel)}
+.calc-total{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;position:relative;z-index:2}
+.calc-total-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.calc-total-value{font-family:'Playfair Display',serif;font-size:42px;color:var(--caramel);line-height:1}
+body.dark-theme .calc-box{background:#25221f}
+body.dark-theme .calc-select select{background:#1A1816;color:var(--ink);border-color:var(--line)}
+/* ============ ДОП. ОБОРУДОВАНИЕ ============ */
+.extras-section{padding:90px 40px}
+.extras-container{max-width:1260px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:50px}
+.section-header h2{font-size:clamp(36px,4.5vw,58px);line-height:1.05;letter-spacing:-1.5px;margin-bottom:14px}
+.section-header h2 em{color:var(--caramel);font-style:italic}
+.section-header p{font-size:13px;color:var(--muted);max-width:480px;margin:0 auto}
+.extras-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.extra-card{
+background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 24px;
+transition:all .4s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden;
+}
+.extra-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#D29C6A 0%,#C89462 100%);opacity:0;transition:opacity .4s;z-index:0}
+.extra-card:hover{transform:translateY(-6px);border-color:var(--caramel);box-shadow:0 15px 40px rgba(210,156,106,.18)}
+.extra-card:hover::after{opacity:.06}
+.extra-card h4{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:6px;position:relative;z-index:1}
+.extra-card .extra-desc{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:14px;position:relative;z-index:1}
+.extra-card .extra-price{font-family:'Playfair Display',serif;font-size:22px;color:var(--caramel);position:relative;z-index:1}
+.extra-card .extra-price small{font-size:11px;color:var(--muted);font-family:'Inter',sans-serif}
+body.dark-theme .extra-card{background:#25221f}
+/* ============ АКЦИИ ============ */
+.promo-section{padding:0 40px 90px}
+.promo-grid{max-width:1260px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.promo-card{
+background:var(--ink);color:var(--cream);border-radius:24px;padding:40px 36px;
+position:relative;overflow:hidden;transition:transform .5s;
+}
+.promo-card:hover{transform:translateY(-6px)}
+.promo-card::before{content:'';position:absolute;top:-50%;right:-30%;width:300px;height:300px;background:radial-gradient(circle,var(--caramel) 0%,transparent 70%);opacity:.3}
+.promo-card .promo-tag{display:inline-block;padding:5px 12px;background:var(--caramel);color:var(--cream);border-radius:20px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;margin-bottom:18px;position:relative;z-index:1}
+.promo-card h3{font-family:'Playfair Display',serif;font-size:30px;margin-bottom:10px;line-height:1.1;position:relative;z-index:1}
+.promo-card p{font-size:12px;color:#D9D3C7;line-height:1.7;margin-bottom:20px;position:relative;z-index:1}
+.promo-card .promo-price{font-family:'Playfair Display',serif;font-size:36px;color:var(--caramel);position:relative;z-index:1}
+.promo-card .promo-price small{font-size:13px;color:#D9D3C7;font-family:'Inter',sans-serif;text-decoration:line-through;margin-right:10px}
+/* ============ FAQ ============ */
+.faq-section{padding:0 40px 100px}
+.faq-container{max-width:820px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line);padding:22px 0;cursor:pointer;transition:.3s}
+.faq-item:hover{padding-left:8px}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:'Playfair Display',serif;font-size:20px;color:var(--ink)}
+.faq-q::after{content:'+';font-size:26px;color:var(--caramel);transition:transform .3s;font-family:'Inter',sans-serif;font-weight:300}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:13px;color:var(--muted);line-height:1.8}
+.faq-item.open .faq-a{max-height:200px;padding-top:14px}
+/* ============ CTA ============ */
+.cta-section{background:var(--sand);padding:80px 40px;text-align:center}
+.cta-section h2{font-size:clamp(36px,4.5vw,58px);margin-bottom:18px;letter-spacing:-1.5px}
+.cta-section h2 em{color:var(--caramel);font-style:italic}
+.cta-section p{font-size:13px;color:var(--muted);max-width:480px;margin:0 auto 30px}
+/* ============ ПОДВАЛ ============ */
+.site-footer{background-color:#EFECE6;padding:54px 24px 26px;border-top:1px solid rgba(62,58,45,.12);display:flex;flex-direction:column;align-items:center}
+.footer-container,.footer-bottom{max-width:1260px;width:100%}
+.footer-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:35px}
+.footer-logo-wrap{display:flex;flex-direction:column;align-items:flex-start}
+.footer-logo{font-family:'Playfair Display',serif;font-size:48px;font-weight:400;color:var(--ink);text-decoration:none;line-height:1;margin-bottom:4px;letter-spacing:-3px}
+.footer-logo .logo-mark{color:var(--caramel)}
+.footer-brand-text{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.25em}
+.footer-nav{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.footer-nav a{text-decoration:none;color:var(--ink);font-size:11px;line-height:1.85;transition:color .3s,transform .3s;width:fit-content}
+.footer-nav a:hover{color:var(--caramel);transform:translateX(3px)}
+.footer-nav a.active{color:var(--caramel);font-weight:600}
+.footer-contacts{display:flex;align-items:flex-start;justify-content:flex-end;gap:32px;font-size:11px;color:var(--ink)}
+.footer-socials{display:flex;gap:12px}
+.footer-socials a{display:flex;align-items:center;justify-content:center;transition:color .3s,transform .3s;color:var(--ink)}
+.footer-socials a:hover{color:var(--caramel);transform:translateY(-3px)}
+.footer-socials svg{width:20px;height:20px}
+.footer-info{text-align:left;line-height:1.95}
+.footer-info a{text-decoration:none}
+.footer-info a:hover{color:var(--caramel)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:20px;margin-top:35px;text-align:center;font-size:10px;color:var(--muted)}
+body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
+body.dark-theme .footer-logo,body.dark-theme .footer-nav a,body.dark-theme .footer-contacts,body.dark-theme .footer-socials a{color:#F4EFE9}
+body.dark-theme .footer-bottom,body.dark-theme .footer-brand-text{color:#A09A95}
+body.dark-theme .footer-socials a:hover,body.dark-theme .footer-nav a:hover{color:var(--caramel)}
+/* ============ АДАПТИВ ШАПКИ (базовый) ============ */
+@media (max-width:1180px){
+header{padding:0 24px}
+nav ul{gap:12px}
+nav a{font-size:10px}
+.search-box{width:150px}
+.search-box:focus-within{width:180px}
+}
+@media (max-width:1050px){
+.header-right{gap:10px}
+nav a{font-size:9px}
+.halls-grid{grid-template-columns:repeat(2,1fr)}
+.extras-grid{grid-template-columns:repeat(2,1fr)}
+.calc-container{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:1024px){
+header{gap:12px}
+.header-right{margin-left:auto;gap:10px}
+.menu-toggle{display:flex !important;order:5;width:38px;height:38px}
+header nav#main-nav{
+display:none !important;position:absolute !important;
+top:80px !important;left:0 !important;right:0 !important;
+background:var(--cream) !important;padding:20px 24px !important;
+border-bottom:1px solid var(--line) !important;
+box-shadow:0 16px 40px rgba(62,58,45,.12) !important;
+max-height:calc(100vh - 80px) !important;overflow-y:auto !important;z-index:99 !important;
+}
+body.dark-theme header nav#main-nav{background:#1A1816 !important}
+header nav#main-nav.mobile-open{display:block !important}
+header nav#main-nav ul{display:flex !important;flex-direction:column !important;gap:16px !important;align-items:flex-start !important}
+header nav#main-nav a{font-size:14px !important;padding:6px 0 !important}
+}
+@media (max-width:900px){
+.promo-grid{grid-template-columns:1fr}
+.breadcrumbs{padding:32px 22px 0}
+.price-hero{padding:20px 22px 60px}
+}
+/* ============ МОБИЛЬНАЯ ШАПКА С ПОИСКОМ-ИКОНКОЙ ============ */
+@media (max-width: 800px) {
+header{height:70px;padding:0 12px;gap:8px}
+main{padding-top:70px}
+.logo{font-size:28px}
+header nav#main-nav{top:70px !important;max-height:calc(100vh - 70px) !important;padding:20px 16px !important}
+.logo,
+.header-right > .uiverse-btn,
+.theme-switch,
+.menu-toggle,
+.search-box { flex: 0 0 auto; min-width: 0; }
+.header-right {
+flex: 0 1 auto;
+min-width: 0;
+margin-left: auto;
+gap: 8px;
+}
+.search-box {
+width: 38px;
+height: 38px;
+padding: 0;
+justify-content: center;
+border-radius: 50%;
+cursor: pointer;
+overflow: hidden;
+}
+.search-box svg { width: 16px; height: 16px; flex: none; }
+.search-box input {
+width: 0;
+flex: 0 0 0;
+padding: 0;
+font-size: 16px;
+min-width: 0;
+}
+.search-box:focus-within {
+position: absolute;
+left: 12px;
+right: 12px;
+top: 16px;
+width: auto;
+height: 38px;
+padding: 0 14px;
+justify-content: flex-start;
+border-radius: 20px;
+z-index: 5;
+background: #FFFFFF;
+}
+body.dark-theme .search-box:focus-within { background: #2A2623; }
+.search-box:focus-within input { width: 100%; flex: 1; }
+.header-right > .uiverse-btn {
+display: inline-flex;
+height: 38px;
+padding: 0 14px;
+font-size: 11px;
+letter-spacing: .2px;
+}
+.header-right > .uiverse-btn span { display: none; }
+.theme-switch { width: 38px; height: 20px; }
+.toggle-track::before { height: 14px; width: 14px; left: 3px; bottom: 3px; }
+.theme-switch input:checked + .toggle-track::before { transform: translateX(18px); }
+.menu-toggle { display: flex !important; order: 5; }
+}
+@media (max-width: 480px) {
+header { padding: 0 8px; gap: 4px; }
+.logo { font-size: 22px; }
+.header-right { gap: 4px; }
+.search-box { width: 34px; height: 34px; }
+.search-box svg { width: 14px; height: 14px; }
+.header-right > .uiverse-btn { height: 34px; padding: 0 10px; font-size: 9px; }
+.theme-switch { width: 32px; height: 18px; }
+.toggle-track::before { height: 12px; width: 12px; left: 3px; bottom: 3px; }
+.theme-switch input:checked + .toggle-track::before { transform: translateX(12px); }
+.menu-toggle { width: 32px; height: 32px; padding: 6px; }
+}
+/* ============ АДАПТИВ КОНТЕНТА ============ */
+@media(max-width:1180px){
+.halls-section,.extras-section,.promo-section,.faq-section,.calc-section,.cta-section{padding-left:28px;padding-right:28px}
+.breadcrumbs{padding-left:28px;padding-right:28px}
+.price-hero{padding-left:28px;padding-right:28px}
+}
+@media(max-width:760px){
+.halls-section,.extras-section,.promo-section,.faq-section,.calc-section,.cta-section{padding-left:22px;padding-right:22px}
+.halls-grid{grid-template-columns:1fr}
+.extras-grid{grid-template-columns:1fr}
+.calc-extras{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr !important;text-align:left !important;gap:28px !important}
+.footer-logo-wrap{align-items:flex-start !important}
+.footer-nav{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;width:100%}
+.footer-nav a{font-size:13px;line-height:2}
+.footer-contacts{flex-direction:column !important;gap:16px !important;justify-content:flex-start !important;align-items:flex-start !important}
+.footer-info{text-align:left !important;font-size:13px}
+.footer-socials svg{width:24px;height:24px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<!-- ЕДИНАЯ ШАПКА -->
+<header id="siteHeader">
+  <a href="index.html" class="logo" aria-label="FRAMESPACE — на главную">F</a>
+
+  <nav id="main-nav" aria-label="Основное меню">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="zaly.html">Залы</a></li>
+      <li><a href="price.html" class="active">Цены</a></li>
+      <li><a href="bron.html">Бронирование</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="portfolio.html">Портфолио</a></li>
+      <li><a href="specialists.html">Специалисты</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-right">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="site-search" placeholder="Поиск..." aria-label="Поиск по сайту">
+    </div>
+
+    <a href="bron.html" class="uiverse-btn">Забронировать <span aria-hidden="true">↗</span></a>
+
+    <label class="theme-switch" title="Переключить тему" aria-label="Переключить тему">
+      <input type="checkbox" id="theme-toggle">
+      <span class="toggle-track"></span>
+    </label>
+
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ХЛЕБНЫЕ КРОШКИ -->
+<ul class="breadcrumbs" aria-label="Навигационная цепочка">
+  <li><a href="index.html">Главная</a></li>
+  <li><span class="sep" aria-hidden="true">/</span></li>
+  <li class="current" aria-current="page">Цены</li>
+</ul>
+
+<!-- HERO -->
+<section class="price-hero">
+  <h1>Прозрачные цены<br>без скрытых доплат</h1>
+</section>
+
+<!-- ПЕРЕКЛЮЧАТЕЛЬ -->
+<div class="format-switcher" data-active="1" id="formatSwitcher">
+  <button class="format-btn active" data-format="1" aria-pressed="true">1 час</button>
+  <button class="format-btn" data-format="3" aria-pressed="false">3 часа</button>
+</div>
+
+<!-- ЗАЛЫ -->
+<section class="halls-section">
+  <div class="halls-grid" id="hallsGrid">
+    <div class="hall-price-card" data-hall="Пудровый" data-price-1="2000" data-price-3="5500">
+      <span class="hall-tag">25 м²</span>
+      <h3 class="hall-price-title">Пудровый</h3>
+      <p class="hall-price-subtitle">Текстиль · мягкий свет</p>
+      <div class="hall-price-value">2 000 ₽</div>
+      <ul class="hall-price-list">
+        <li>Циклорама 4×6 м</li>
+        <li>2 источника Profoto</li>
+        <li>Гримерное место</li>
+      </ul>
+      <a href="bron.html" class="uiverse-btn">Забронировать</a>
+    </div>
+
+    <div class="hall-price-card" data-hall="Журнальный" data-price-1="2200" data-price-3="6000">
+      <span class="hall-tag">30 м²</span>
+      <h3 class="hall-price-title">Журнальный</h3>
+      <p class="hall-price-subtitle">Арка · editorial</p>
+      <div class="hall-price-value">2 200 ₽</div>
+      <ul class="hall-price-list">
+        <li>Арочная конструкция</li>
+        <li>3 источника Profoto</li>
+        <li>Дизайнерский интерьер</li>
+      </ul>
+      <a href="bron.html" class="uiverse-btn">Забронировать</a>
+    </div>
+
+    <div class="hall-price-card" data-hall="Гранж" data-price-1="2400" data-price-3="6500">
+      <span class="hall-tag">25 м²</span>
+      <h3 class="hall-price-title">Гранж</h3>
+      <p class="hall-price-subtitle">Тёмный интерьер</p>
+      <div class="hall-price-value">2 400 ₽</div>
+      <ul class="hall-price-list">
+        <li>Кирпич + металл</li>
+        <li>3 источника Profoto</li>
+        <li>Дым-машина</li>
+      </ul>
+      <a href="bron.html" class="uiverse-btn">Забронировать</a>
+    </div>
+
+    <div class="hall-price-card" data-hall="Минимализм" data-price-1="2600" data-price-3="7000">
+      <span class="hall-tag">35 м²</span>
+      <h3 class="hall-price-title">Минимализм</h3>
+      <p class="hall-price-subtitle">Бетон · чистые линии</p>
+      <div class="hall-price-value">2 600 ₽</div>
+      <ul class="hall-price-list">
+        <li>Потолки 4.5 м</li>
+        <li>4 источника Profoto</li>
+        <li>Панорамные окна</li>
+      </ul>
+      <a href="bron.html" class="uiverse-btn">Забронировать</a>
+    </div>
+
+    <div class="hall-price-card featured" data-hall="Белый" data-price-1="2800" data-price-3="7500">
+      <span class="hall-tag">40 м² · ХИТ</span>
+      <h3 class="hall-price-title">Белый</h3>
+      <p class="hall-price-subtitle">Циклорама · универсальный</p>
+      <div class="hall-price-value">2 800 ₽</div>
+      <ul class="hall-price-list">
+        <li>Циклорама 5×8 м</li>
+        <li>4 источника Profoto</li>
+        <li>Встроенный ветер</li>
+      </ul>
+      <a href="bron.html" class="uiverse-btn">Забронировать</a>
+    </div>
+
+    <div class="hall-price-card" data-hall="Лофт" data-price-1="3000" data-price-3="8000">
+      <span class="hall-tag">50 м²</span>
+      <h3 class="hall-price-title">Лофт</h3>
+      <p class="hall-price-subtitle">Кирпич · панорама</p>
+      <div class="hall-price-value">3 000 ₽</div>
+      <ul class="hall-price-list">
+        <li>Потолки 5 м</li>
+        <li>5 источников Profoto</li>
+        <li>Вид на город</li>
+      </ul>
+      <a href="bron.html" class="uiverse-btn">Забронировать</a>
+    </div>
+  </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+<section class="calc-section">
+  <div class="calc-container">
+    <div class="calc-heading">
+      <h2>Рассчитайте<br>стоимость за 30 секунд</h2>
+      <p>Выберите зал, длительность и дополнительные опции — цена обновится мгновенно.</p>
+    </div>
+    <div class="calc-box">
+      <div class="calc-row">
+        <label>Зал</label>
+        <div class="calc-select">
+          <select id="calcHall">
+            <option value="2000">Пудровый · 2 000 ₽</option>
+            <option value="2200">Журнальный · 2 200 ₽</option>
+            <option value="2400">Гранж · 2 400 ₽</option>
+            <option value="2600">Минимализм · 2 600 ₽</option>
+            <option value="2800" selected>Белый · 2 800 ₽</option>
+            <option value="3000">Лофт · 3 000 ₽</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-row">
+        <label>Длительность <span class="range-value" id="hoursValue">2 часа</span></label>
+        <input type="range" class="calc-range" id="calcHours" min="1" max="6" value="2">
+      </div>
+      <div class="calc-row">
+        <label>Дополнительно</label>
+        <div class="calc-extras">
+          <label class="calc-extra"><input type="checkbox" value="500"> Софтбокс +500 ₽</label>
+          <label class="calc-extra"><input type="checkbox" value="700"> Отражатель +700 ₽</label>
+          <label class="calc-extra"><input type="checkbox" value="2000"> Визажист +2000 ₽</label>
+          <label class="calc-extra"><input type="checkbox" value="1500"> Ретушь +1500 ₽</label>
+        </div>
+      </div>
+      <div class="calc-total">
+        <span class="calc-total-label">Итого</span>
+        <span class="calc-total-value" id="calcTotal">5 600 ₽</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ДОП. ОБОРУДОВАНИЕ -->
+<section class="extras-section">
+  <div class="extras-container">
+    <div class="section-header">
+      <h2>Дополнительно<br>к аренде зала</h2>
+      <p>Оборудование Profoto включено в стоимость. Всё остальное — по желанию.</p>
+    </div>
+    <div class="extras-grid">
+      <div class="extra-card">
+        <h4>Софтбокс</h4>
+        <p class="extra-desc">Profoto Octa 150 см для мягкого портретного света</p>
+        <div class="extra-price">500 ₽<small> / съёмка</small></div>
+      </div>
+      <div class="extra-card">
+        <h4>Отражатель</h4>
+        <p class="extra-desc">5-в-1, диаметр 110 см. Заполняющий и контровой свет</p>
+        <div class="extra-price">700 ₽<small> / съёмка</small></div>
+      </div>
+      <div class="extra-card">
+        <h4>Визажист</h4>
+        <p class="extra-desc">Профессиональный макияж и укладка от партнёров студии</p>
+        <div class="extra-price">от 2 000 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- АКЦИИ -->
+<section class="promo-section">
+  <div class="section-header" style="max-width:1260px;margin:0 auto 50px">
+    <h2>Выгодные пакеты</h2>
+  </div>
+  <div class="promo-grid">
+    <div class="promo-card">
+      <span class="promo-tag">Будни 09:00–14:00</span>
+      <h3>Утренний пакет</h3>
+      <p>3 часа аренды любого зала в будни до 14:00. Идеально для портретов и контента.</p>
+      <div class="promo-price"><small>от 8 400 ₽</small>от 5 500 ₽</div>
+    </div>
+    <div class="promo-card">
+      <span class="promo-tag">Абонемент</span>
+      <h3>10 съёмок</h3>
+      <p>Абонемент на 10 часов в любом зале. Действует 6 месяцев. Экономия до 20%.</p>
+      <div class="promo-price"><small>28 000 ₽</small>22 000 ₽</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-container">
+    <div class="section-header" style="margin-bottom:40px">
+      <h2>Часто спрашивают</h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Что входит в стоимость аренды?</div>
+      <div class="faq-a">Базовый комплект света Profoto (2–5 источников в зависимости от зала), циклорама или интерьер, гримерное место, отпариватель, кофе и чай.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Нужна ли предоплата?</div>
+      <div class="faq-a">Да, 30% от стоимости брони. Остаток оплачивается в день съёмки наличными или переводом. Предоплата возвращается при отмене за 48 часов.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Можно ли со своим оборудованием?</div>
+      <div class="faq-a">Конечно. Если вы привозите свой свет, стоимость аренды не меняется — базовый комплект Profoto всё равно остаётся в вашем распоряжении.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Есть ли скидки для постоянных клиентов?</div>
+      <div class="faq-a">Да. После 5-й съёмки вы получаете карту постоянного клиента со скидкой 10% на все залы. Также действует абонемент на 10 часов.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Какие часы работы студии?</div>
+      <div class="faq-a">Студия работает ежедневно с 9:00 до 21:00. Бронирование доступно в это время. Максимальная длительность одной съёмки — 6 часов.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Готовы снимать?</h2>
+  <p>Выберите удобное время и зал — администратор подтвердит бронь в течение 15 минут.</p>
+  <a href="bron.html" class="uiverse-btn">Забронировать зал <span aria-hidden="true">↗</span></a>
+</section>
+
+</main>
+
+<!-- ПОДВАЛ -->
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-logo-wrap">
+        <a href="index.html" class="footer-logo">F</a>
+        <div class="footer-brand-text">FRAMESPACE</div>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="zaly.html">Залы</a>
+        <a href="price.html">Цены</a>
+        <a href="bron.html">Бронирование</a>
+        <a href="services.html">Услуги</a>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="footer-contacts">
+        <div class="footer-socials">
+          <a href="https://max.ru" target="_blank" rel="noopener" title="MAX" aria-label="MAX">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </a>
+          <a href="https://t.me/ваш_никнейм" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </a>
+          <a href="https://vk.com/ваша_группа" target="_blank" rel="noopener" title="ВКонтакте" aria-label="ВКонтакте">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.343 1.264 2.143 1.824.605.423 1.064.33 1.064.33l2.137-.03s1.118-.07.588-.956c-.044-.073-.31-.656-1.593-1.86-1.341-1.257-1.162-1.054.454-3.234.984-1.324 1.378-2.132 1.255-2.478-.117-.329-.836-.242-.836-.242l-2.404.015s-.178-.025-.31.055c-.13.078-.212.263-.212.263s-.38 1.02-.888 1.887c-1.07 1.834-1.498 1.932-1.673 1.819-.415-.269-.311-1.084-.311-1.663 0-1.81.272-2.565-.533-2.76-.267-.064-.463-.106-1.144-.113-.874-.01-1.614.003-2.033.208-.279.137-.495.442-.364.46.162.022.528.1.723.364.25.34.242 1.106.242 1.106s.143 2.13-.337 2.393c-.33.182-.783-.19-1.756-1.893-.497-.863-.872-1.818-.872-1.818s-.072-.178-.202-.273c-.157-.115-.376-.151-.376-.151l-2.283.015s-.343.01-.469.16c-.112.134-.008.41-.008.41s1.788 4.205 3.813 6.323c1.857 1.94 3.966 1.812 3.966 1.812h.957z"/></svg>
+          </a>
+        </div>
+        <div class="footer-info">
+          <p><a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+          <p><a href="mailto:foto.ufa@gmail.com">foto.ufa@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Политика конфиденциальности &copy; 2026 Фотостудия FrameSpace.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+const body = document.body;
+
+/* Активная страница в шапке и в подвале */
+const path = location.pathname.split('/').pop() || 'index.html';
+document.querySelectorAll('#main-nav a, .footer-nav a').forEach(link => {
+  const href = link.getAttribute('href');
+  if (!href) return;
+  const file = href.split('/').pop();
+  if (file === path || (path === '' && file === 'index.html')) {
+    link.classList.add('active');
+    link.setAttribute('aria-current', 'page');
+  }
+});
+
+/* Мобильное меню */
+const menuToggle = document.getElementById('menu-toggle');
+const mainNav = document.getElementById('main-nav');
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const opened = mainNav.classList.toggle('mobile-open');
+    menuToggle.setAttribute('aria-expanded', String(opened));
+  });
+  mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    mainNav.classList.remove('mobile-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+  document.addEventListener('click', (e) => {
+    if (mainNav.classList.contains('mobile-open') &&
+       !mainNav.contains(e.target) && !menuToggle.contains(e.target)) {
+      mainNav.classList.remove('mobile-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+/* Тень шапки */
+const header = document.getElementById('siteHeader');
+function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 12); }
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* Тема */
+const themeToggle = document.getElementById('theme-toggle');
+if (localStorage.getItem('theme') === 'dark') {
+  body.classList.add('dark-theme');
+  themeToggle.checked = true;
+}
+themeToggle.addEventListener('change', () => {
+  body.classList.toggle('dark-theme', themeToggle.checked);
+  localStorage.setItem('theme', themeToggle.checked ? 'dark' : 'light');
+});
+
+/* Поиск (раскрытие по тапу на телефоне + переход по Enter) */
+const searchBox = document.querySelector('.search-box');
+const searchInput = document.getElementById('site-search');
+if (searchBox && searchInput) {
+  searchBox.addEventListener('click', () => searchInput.focus());
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Escape') searchInput.blur();
+    if (e.key === 'Enter') {
+      const q = searchInput.value.trim();
+      window.location.href = q ? 'zaly.html?q=' + encodeURIComponent(q) : 'zaly.html';
+    }
+  });
+}
+
+/* Переключатель формата */
+const formatSwitcher = document.getElementById('formatSwitcher');
+const formatBtns = formatSwitcher.querySelectorAll('.format-btn');
+const hallCards = document.querySelectorAll('.hall-price-card');
+
+function updatePrices(format){
+  hallCards.forEach(card => {
+    const price1 = parseInt(card.getAttribute('data-price-1'));
+    const price3 = parseInt(card.getAttribute('data-price-3'));
+    const valueEl = card.querySelector('.hall-price-value');
+    if (isNaN(price1) || isNaN(price3)) return;
+    const p1 = new Intl.NumberFormat('ru-RU').format(price1);
+    const p3 = new Intl.NumberFormat('ru-RU').format(price3);
+    valueEl.innerHTML = (format === '1' ? p1 : p3) + ' ₽';
+  });
+}
+
+formatBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    formatBtns.forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    formatSwitcher.dataset.active = btn.dataset.format;
+    updatePrices(btn.dataset.format);
+  });
+});
+
+/* Калькулятор */
+const calcHall = document.getElementById('calcHall');
+const calcHours = document.getElementById('calcHours');
+const hoursValue = document.getElementById('hoursValue');
+const calcTotal = document.getElementById('calcTotal');
+const calcExtras = document.querySelectorAll('.calc-extra input');
+
+function updateCalc(){
+  const pricePerHour = parseInt(calcHall.value);
+  const hours = parseInt(calcHours.value);
+  const hoursWord = hours === 1 ? 'час' : hours < 5 ? 'часа' : 'часов';
+  hoursValue.textContent = hours + ' ' + hoursWord;
+  let extras = 0;
+  calcExtras.forEach(cb => { if (cb.checked) extras += parseInt(cb.value); });
+  const total = pricePerHour * hours + extras;
+  calcTotal.textContent = new Intl.NumberFormat('ru-RU').format(total) + ' ₽';
+}
+
+calcHall.addEventListener('change', updateCalc);
+calcHours.addEventListener('input', updateCalc);
+calcExtras.forEach(cb => cb.addEventListener('change', updateCalc));
+
+/* Аккордеон FAQ */
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      const q = i.querySelector('.faq-q');
+      if (q) q.setAttribute('aria-expanded', 'false');
+    });
+    if (!wasOpen) {
+      item.classList.add('open');
+      item.querySelector('.faq-q').setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+/* Инициализация */
+updatePrices('1');
+updateCalc();
+
+})();
+</script>
+</body>
+</html>

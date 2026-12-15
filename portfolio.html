@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Портфолио фотостудии FRAMESPACE — фотографии, съёмки и творческие проекты.">
+<title>Портфолио — FRAMESPACE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --color-cream: #FDF9E7; --color-sand: #F8EAD3; --color-caramel: #D29C6A; --color-caramel-deep: #B07E4E;
+    --color-text-dark: #3E3A2D; --color-text-light: #7A7566; --color-black: #1A1816;
+    --line: rgba(62,58,45,.16); --header-line: #CBD5E1;
+    --glass: rgba(255,255,255,.72); --glass-border: rgba(255,255,255,.6);
+    --ease: cubic-bezier(.22,.68,.24,1);
+    --shadow-soft: 0 10px 30px rgba(62,58,45,.08); --shadow-deep: 0 24px 60px rgba(62,58,45,.16);
+    --serif: 'Playfair Display', serif;
+    --sans: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body {
+    font-family: var(--sans); background: var(--color-cream); color: var(--color-text-dark);
+    line-height: 1.6; transition: background-color .4s var(--ease), color .4s var(--ease), font-size .3s;
+    overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+::selection { background: var(--color-caramel); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-caramel); outline-offset: 3px; border-radius: 4px; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--color-caramel) rgba(62,58,45,.08); }
+::-webkit-scrollbar { width: 11px; }
+::-webkit-scrollbar-track { background: rgba(62,58,45,.06); }
+::-webkit-scrollbar-thumb { background: var(--color-caramel); border-radius: 20px; border: 3px solid var(--color-cream); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-caramel-deep); }
+
+/* === ШАПКА === */
+header {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 0 max(40px, calc((100% - 1440px) / 2 + 60px)); height: 80px;
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    background: var(--glass);
+    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid var(--header-line);
+    transition: background 0.4s, border-color 0.4s, box-shadow 0.3s;
+}
+header.scrolled { box-shadow: var(--shadow-soft); }
+
+.logo {
+    font-family: var(--serif); font-size: 32px; font-weight: 400;
+    letter-spacing: -2px; text-decoration: none; color: var(--color-text-dark);
+    flex: none; line-height: 1;
+}
+.logo:focus-visible { outline: 2px solid var(--color-caramel); outline-offset: 4px; border-radius: 4px; }
+.logo-mark { color: var(--color-caramel); }
+
+nav ul { display: flex; list-style: none; gap: clamp(8px,1.5vw,20px); align-items: center; }
+nav a {
+    text-decoration: none; color: var(--color-text-light);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;
+    transition: color 0.3s; position: relative; padding-bottom: 4px; white-space: nowrap; display: block;
+}
+nav a::after {
+    content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--color-caramel);
+    border-radius: 2px; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease);
+}
+nav a:hover { color: var(--color-text-dark); }
+nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+nav a.active { font-weight: 600; color: var(--color-text-dark); }
+nav a.active::after { transform: scaleX(1); }
+
+.header-right { display: flex; align-items: center; gap: 12px; flex: none; }
+
+.search-box {
+    display: flex; align-items: center; gap: 6px; background: #FFFFFF;
+    border: 1px solid var(--header-line); border-radius: 20px; padding: 6px 12px; width: 180px;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.search-box:focus-within { width: 220px; border-color: var(--color-caramel); box-shadow: 0 0 0 3px rgba(210, 156, 106, 0.2); }
+.search-box.has-value { border-color: var(--color-caramel); }
+.search-box svg { width: 14px; height: 14px; flex: none; color: var(--color-text-light); }
+.search-box input { border: none; background: transparent; outline: none; width: 100%; font-size: 12px; color: var(--color-text-dark); }
+.search-box input::placeholder { color: var(--color-text-light); }
+
+.uiverse-btn {
+    position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--color-black); color: #FFFFFF; padding: 10px 20px; border-radius: 24px;
+    text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.4px; z-index: 1; white-space: nowrap;
+    transition: transform 0.25s ease, box-shadow 0.25s ease; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.uiverse-btn::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 0%; height: 100%;
+    background: var(--color-caramel); z-index: -1; transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 24px;
+}
+.uiverse-btn:hover::before { width: 100%; }
+.uiverse-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(210, 156, 106, 0.35); }
+.uiverse-btn:active { transform: scale(0.96); }
+.btn-short { display: none; }
+
+.theme-switch { position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; flex: none; }
+.theme-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.toggle-track { position: absolute; inset: 0; background-color: #E2E8F0; border-radius: 30px; transition: 0.4s; }
+.toggle-track::before {
+    content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
+    background-color: #FFFFFF; border-radius: 50%;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.4s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 2;
+}
+.theme-switch input:checked + .toggle-track { background-color: #3E3A2D; }
+.theme-switch input:checked + .toggle-track::before { transform: translateX(20px); background-color: var(--color-caramel); }
+
+.icons { display: flex; align-items: center; gap: 10px; }
+.icon-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid transparent; font-size: 16px;
+    color: var(--color-text-dark); transition: all .3s; display: flex; align-items: center; justify-content: center; flex: none;
+}
+.icon-btn:hover { background: rgba(210,156,106,.16); }
+.icon-btn.on { background: var(--color-caramel); color: #fff; border-color: var(--color-caramel); }
+
+.menu-toggle {
+    display: none; flex-direction: column; justify-content: center; gap: 5px;
+    width: 36px; height: 36px; border: 1px solid var(--line); background: transparent;
+    padding: 8px; cursor: pointer; flex: none; border-radius: 8px;
+}
+.menu-toggle span { display: block; height: 1px; width: 100%; background: var(--color-text-dark); transition: transform 0.25s; }
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+/* === КОНТЕНТ ПОРТФОЛИО === */
+main { padding-top: 80px; }
+.container { width: min(1200px, calc(100% - 80px)); margin: auto; }
+
+.breadcrumbs {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 9px; list-style: none;
+    font-size: 10px; text-transform: uppercase; letter-spacing: .16em; color: var(--color-text-light);
+    padding-top: 44px;
+}
+.breadcrumbs li { display: flex; align-items: center; gap: 9px; }
+.breadcrumbs a { color: var(--color-text-light); transition: color .3s; }
+.breadcrumbs a:hover { color: var(--color-caramel); }
+.breadcrumbs .sep { opacity: .45; user-select: none; }
+.breadcrumbs .current { color: var(--color-text-dark); font-weight: 600; }
+
+.hero { padding: 26px 0 65px; display: grid; grid-template-columns: 1fr .8fr; align-items: end; gap: 50px; }
+.kicker { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--color-text-light); }
+.hero h1 { font-size: clamp(52px,7vw,88px); line-height: 1; letter-spacing: -.05em; margin-top: 20px; }
+.hero h1 em { color: var(--color-caramel); font-weight: 400; }
+.hero-text { max-width: 420px; color: var(--color-text-light); font-size: 13px; line-height: 1.9; padding-bottom: 5px; }
+
+.portfolio-toolbar {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+}
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.filter {
+    min-height: 42px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); border-radius: 30px; background: transparent;
+    color: var(--color-text-light); font-size: 10px; text-transform: uppercase; letter-spacing: .07em;
+    cursor: pointer; transition: .25s; white-space: nowrap;
+}
+.filter:hover { border-color: var(--color-caramel); color: var(--color-caramel); }
+.filter.active { background: var(--color-text-dark); color: var(--color-cream); border-color: var(--color-text-dark); }
+.counter { font-size: 11px; color: var(--color-text-light); white-space: nowrap; }
+
+.gallery {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 26px; padding: 45px 0 110px; align-items: stretch;
+}
+.gallery-item {
+    display: flex; flex-direction: column; position: relative; overflow: hidden;
+    background: var(--color-sand); cursor: pointer; min-width: 0; animation: appear .6s both;
+}
+.gallery-item img {
+    display: block; width: 100%; aspect-ratio: 4/5; height: auto;
+    object-fit: cover; object-position: center; transition: transform .7s ease;
+}
+.gallery-item:hover img { transform: scale(1.045); }
+.gallery-caption {
+    min-height: 76px; padding: 17px 4px 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.gallery-caption h3 { font-size: 21px; line-height: 1.2; }
+.gallery-caption span { font-size: 9px; letter-spacing: .1em; color: var(--color-text-light); text-transform: uppercase; white-space: nowrap; }
+.gallery-item.hidden { display: none; }
+
+.portfolio-cta { background: var(--color-sand); padding: 75px 0; margin-bottom: 100px; }
+.cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+.cta-inner h2 { font-size: clamp(38px,5vw,62px); line-height: 1.1; margin: 12px 0; }
+.cta-inner h2 em { color: var(--color-caramel); }
+.cta-inner p { color: var(--color-text-light); font-size: 13px; max-width: 480px; }
+.cta-inner .uiverse-btn { flex-shrink: 0; }
+
+/* LIGHTBOX */
+.lightbox {
+    position: fixed; inset: 0; z-index: 300; background: rgba(20,18,16,.94);
+    display: none; align-items: center; justify-content: center; padding: 30px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 90%; max-height: 85vh; max-height: 85dvh; object-fit: contain; }
+.lightbox-close {
+    position: absolute; top: 18px; right: 22px; width: 44px; height: 44px;
+    border: 0; background: transparent; color: white; font-size: 35px; line-height: 1; cursor: pointer;
+}
+
+/* === ПОДВАЛ === */
+.site-footer {
+    background: #EFECE6; padding: 54px 24px 26px; border-top: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center;
+}
+.footer-container, .footer-bottom { max-width: 1260px; width: 100%; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 35px; }
+.footer-logo-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-logo {
+    font-family: var(--serif); font-size: 48px; font-weight: 400;
+    color: var(--color-text-dark); text-decoration: none; line-height: 1; margin-bottom: 4px; letter-spacing: -3px;
+}
+.footer-brand-text { font-size: 9px; color: var(--color-text-light); text-transform: uppercase; letter-spacing: .25em; }
+.footer-nav { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.footer-nav a { color: var(--color-text-dark); font-size: 11px; line-height: 1.85; transition: color .3s, transform .3s; width: fit-content; }
+.footer-nav a:hover { color: var(--color-caramel); transform: translateX(3px); }
+.footer-nav a.active { color: var(--color-caramel); font-weight: 600; }
+.footer-contacts { display: flex; align-items: flex-start; justify-content: flex-end; gap: 32px; font-size: 11px; color: var(--color-text-dark); }
+.footer-socials { display: flex; gap: 12px; }
+.footer-socials a { display: flex; align-items: center; justify-content: center; transition: transform .3s, color .3s; color: var(--color-text-dark); }
+.footer-socials a:hover { transform: translateY(-3px); color: var(--color-caramel); }
+.footer-socials svg { width: 20px; height: 20px; }
+.footer-info { text-align: left; line-height: 1.95; }
+.footer-info a:hover { color: var(--color-caramel); }
+.footer-bottom {
+    border-top: 1px solid var(--line); padding-top: 20px; margin-top: 35px;
+    text-align: center; font-size: 10px; color: var(--color-text-light);
+}
+
+/* === ЧАТ-БОТ === */
+.chat-fab {
+  position: fixed; right: 24px; bottom: 24px; z-index: 120; width: 58px; height: 58px; border-radius: 50%;
+  background: var(--color-black); color: #fff; font-size: 22px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 12px 30px rgba(26,24,22,.35); transition: transform .25s var(--ease), background .3s;
+}
+.chat-fab:hover { transform: translateY(-3px) scale(1.04); background: var(--color-caramel); }
+.chat-window {
+  position: fixed; right: 24px; bottom: 94px; z-index: 120; width: min(360px, calc(100vw - 32px));
+  max-height: min(520px, 70vh); display: flex; flex-direction: column;
+  background: var(--glass); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--glass-border); border-radius: 22px; box-shadow: var(--shadow-deep);
+  overflow: hidden; opacity: 0; transform: translateY(16px) scale(.97); pointer-events: none;
+  transition: opacity .28s var(--ease), transform .28s var(--ease);
+}
+.chat-window.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.chat-head { padding: 16px 18px; background: var(--color-black); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+.chat-head strong { font-size: 14px; }
+.chat-head span { font-size: 11px; opacity: .7; }
+.chat-head button { color: #fff; font-size: 20px; line-height: 1; }
+.chat-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.chat-msg { max-width: 82%; padding: 10px 14px; border-radius: 16px; font-size: 13px; line-height: 1.5; }
+.chat-msg.bot { background: rgba(255,255,255,.85); border: 1px solid var(--glass-border); align-self: flex-start; }
+.chat-msg.user { background: var(--color-caramel); color: #fff; align-self: flex-end; }
+.chat-quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.chat-quick button { font-size: 12px; padding: 7px 12px; border-radius: 20px; border: 1px solid var(--color-caramel); color: var(--color-text-dark); background: rgba(255,255,255,.7); transition: .25s; }
+.chat-quick button:hover { background: var(--color-caramel); color: #fff; }
+.chat-form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.chat-form input { flex: 1; border: 1px solid var(--header-line); border-radius: 20px; padding: 9px 14px; font-size: 13px; background: rgba(255,255,255,.8); outline: none; }
+.chat-form input:focus { border-color: var(--color-caramel); }
+.chat-form button { padding: 9px 16px; border-radius: 20px; background: var(--color-black); color: #fff; font-size: 12px; }
+
+/* === ТЁМНАЯ ТЕМА === */
+body.dark-theme {
+    --color-cream: #1A1816; --color-sand: #221F1C; --color-text-dark: #F4EFE9; --color-text-light: #A09A95;
+    --color-caramel: #D8A472; --color-caramel-deep: #C89462;
+    --line: rgba(244,239,233,.17); --header-line: rgba(255,255,255,.09);
+    --glass: rgba(45,41,38,.72); --glass-border: rgba(255,255,255,.08);
+}
+body.dark-theme header { background: rgba(26,24,22,.9); border-bottom-color: rgba(255,255,255,.08); }
+body.dark-theme header.scrolled { box-shadow: 0 6px 26px rgba(0,0,0,.45); }
+body.dark-theme nav a, body.dark-theme .logo, body.dark-theme .icon-btn { color: #F4EFE9; }
+body.dark-theme nav a.active { color: var(--color-caramel); }
+body.dark-theme nav a.active::after { background-color: var(--color-caramel); }
+body.dark-theme .search-box { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.15); }
+body.dark-theme .search-box.has-value { border-color: var(--color-caramel); }
+body.dark-theme .search-box input { color: #F4EFE9; }
+body.dark-theme .uiverse-btn { background: #F4EFE9; color: #1A1816; }
+body.dark-theme .uiverse-btn:hover { color: #fff; }
+body.dark-theme .site-footer { background: #161412; border-top-color: #33302D; }
+body.dark-theme .footer-logo, body.dark-theme .footer-nav a, body.dark-theme .footer-contacts, body.dark-theme .footer-socials a { color: #F4EFE9; }
+body.dark-theme .footer-bottom, body.dark-theme .footer-brand-text { color: #A09A95; }
+body.dark-theme .footer-socials a:hover, body.dark-theme .footer-nav a:hover, body.dark-theme .footer-info a:hover { color: var(--color-caramel); }
+body.dark-theme .chat-msg.bot { background: rgba(60,56,52,.9); color: #F4EFE9; }
+body.dark-theme .chat-form input { background: rgba(255,255,255,.08); color: #F4EFE9; border-color: rgba(255,255,255,.15); }
+body.dark-theme .filter.active { background: var(--color-caramel); border-color: var(--color-caramel); color: #1A1816; }
+
+body.large-text { font-size: 19px; }
+body.large-text p, body.large-text nav a { font-size: 1.05em; }
+
+@keyframes appear { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1180px) {
+    header { padding: 0 24px; }
+    nav ul { gap: 12px; }
+    nav a { font-size: 10px; }
+    .search-box { width: 150px; }
+    .search-box:focus-within { width: 180px; }
+}
+@media (max-width: 1050px) {
+    .search-box { width: 130px; padding: 6px 10px; }
+    .search-box input { font-size: 11px; }
+    .uiverse-btn { padding: 8px 14px; font-size: 11px; }
+}
+
+/* Планшеты и мобильные: бургер-меню */
+@media (max-width: 1024px) {
+    header { gap: 12px; }
+    .header-right { margin-left: auto; gap: 10px; }
+    .menu-toggle { display: flex !important; order: 5; width: 38px; height: 38px; }
+
+    header nav#main-nav {
+        display: none !important; position: absolute !important;
+        top: 80px !important; left: 0 !important; right: 0 !important;
+        background: var(--color-cream) !important; padding: 20px 24px !important;
+        border-bottom: 1px solid var(--line) !important;
+        box-shadow: 0 16px 40px rgba(62,58,45,.12) !important;
+        max-height: calc(100vh - 80px) !important; overflow-y: auto !important; z-index: 99 !important;
+    }
+    body.dark-theme header nav#main-nav { background: #1A1816 !important; }
+    header nav#main-nav.mobile-open { display: block !important; }
+    header nav#main-nav ul { display: flex !important; flex-direction: column !important; gap: 16px !important; align-items: flex-start !important; }
+    header nav#main-nav a { font-size: 14px !important; padding: 6px 0 !important; }
+
+    .site-footer { padding-bottom: 96px; } /* чтобы кнопка чата не закрывала подвал */
+}
+
+@media (max-width: 900px) {
+    .container { width: calc(100% - 40px); }
+    .breadcrumbs { padding-top: 32px; font-size: 9px; gap: 7px; }
+    .hero { grid-template-columns: 1fr; padding: 20px 0 40px; gap: 22px; }
+    .hero h1 { font-size: clamp(38px, 12vw, 58px); }
+    .portfolio-toolbar { align-items: flex-start; flex-direction: column; }
+    .filters { gap: 8px; }
+    .filter { min-height: 39px; padding: 0 15px; }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; padding: 30px 0 75px; }
+    .portfolio-cta { padding: 50px 0; margin-bottom: 75px; }
+    .cta-inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* Мобильные */
+@media (max-width: 800px) {
+    header { height: 70px; padding: 0 12px; gap: 8px; }
+    main { padding-top: 70px; }
+    .logo { font-size: 28px; }
+    .header-right { gap: 8px; }
+    .icons { gap: 8px; }
+    header nav#main-nav { top: 70px !important; max-height: calc(100vh - 70px) !important; padding: 20px 16px !important; }
+
+    /* Поиск: иконка, по тапу раскрывается поверх шапки */
+    .search-box { width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%; cursor: pointer; }
+    .search-box svg { width: 16px; height: 16px; }
+    .search-box input { width: 0; flex: 0 0 0; padding: 0; font-size: 16px; }
+    .search-box:focus-within {
+        position: absolute; left: 12px; right: 12px; top: 16px;
+        width: auto; height: 38px; padding: 0 14px;
+        justify-content: flex-start; border-radius: 20px; z-index: 5;
+    }
+    .search-box:focus-within input { width: 100%; flex: 1; }
+    body.dark-theme .search-box:focus-within { background: #2A2623; }
+
+    /* Если в поиске есть текст, иконка подсвечена: фильтр включён */
+    .search-box.has-value { background: var(--color-caramel); }
+    .search-box.has-value svg { color: #fff; }
+    .search-box.has-value:focus-within { background: #fff; }
+    .search-box.has-value:focus-within svg { color: var(--color-text-light); }
+    body.dark-theme .search-box.has-value { background: var(--color-caramel); }
+    body.dark-theme .search-box.has-value:focus-within { background: #2A2623; }
+
+    /* Кнопка «Забронировать» (только в шапке) */
+    header .uiverse-btn { height: 38px; padding: 0 14px; font-size: 11px; letter-spacing: .2px; }
+    header .uiverse-btn span[aria-hidden] { display: none; }
+
+    .theme-switch { width: 38px; height: 20px; }
+    .toggle-track::before { height: 14px; width: 14px; left: 3px; bottom: 3px; }
+    .theme-switch input:checked + .toggle-track::before { transform: translateX(18px); }
+
+    /* Подписи в галерее: название сверху, категория под ним */
+    .gallery-caption { min-height: 0; padding: 12px 2px 8px; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .gallery-caption h3 { font-size: 17px; }
+    .gallery-caption span { font-size: 9px; white-space: normal; }
+
+    .cta-inner .uiverse-btn { width: 100%; }
+
+    /* Подвал */
+    .site-footer { padding: 44px 20px 96px; }
+    .footer-grid { grid-template-columns: 1fr !important; text-align: left !important; gap: 28px !important; }
+    .footer-logo-wrap { align-items: flex-start !important; }
+    .footer-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; width: 100%; }
+    .footer-nav a { font-size: 13px; line-height: 2; }
+    .footer-contacts { flex-direction: column !important; gap: 16px !important; justify-content: flex-start !important; align-items: flex-start !important; }
+    .footer-info { text-align: left !important; font-size: 13px; }
+    .footer-socials svg { width: 24px; height: 24px; }
+    .footer-bottom { margin-top: 28px; }
+
+    /* Чат-бот */
+    .chat-fab { right: 16px; bottom: 16px; width: 52px; height: 52px; font-size: 20px; }
+    .chat-window {
+        right: 16px; bottom: 78px; width: calc(100vw - 32px);
+        max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px);
+    }
+    .chat-form input { font-size: 16px; }
+}
+
+@media (max-width: 420px) {
+    .gallery { gap: 20px 12px; }
+    .gallery-caption h3 { font-size: 15px; }
+}
+
+/* Очень узкие телефоны: короткий текст на кнопке */
+@media (max-width: 380px) {
+    header .btn-full { display: none; }
+    header .btn-short { display: inline; }
+    header .uiverse-btn { padding: 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+        <header id="siteHeader">
+    <a href="index.html" class="logo" aria-label="FrameSpace — главная">F</a>
+
+    <nav id="main-nav" aria-label="Основная навигация">
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="zaly.html">Залы</a></li>
+            <li><a href="price.html">Цены</a></li>
+            <li><a href="bron.html">Бронирование</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="portfolio.html" class="active" aria-current="page">Портфолио</a></li>
+            <li><a href="team.html">Специалисты</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <div class="header-right">
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="text" placeholder="Поиск..." id="site-search" aria-label="Поиск по сайту" autocomplete="off">
+        </div>
+
+        <a href="bron.html" class="uiverse-btn">Забронировать <span aria-hidden="true">↗</span></a>
+
+        <label class="theme-switch" title="Сменить тему" aria-label="Сменить тему">
+            <input type="checkbox" id="theme-toggle" aria-label="Тёмная тема">
+            <span class="toggle-track"></span>
+        </label>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span>
+        </button>
+    </div>
+</header>
+
+
+<main>
+<div class="container">
+
+    <ul class="breadcrumbs" aria-label="Навигационная цепочка">
+        <li><a href="index.html">Главная</a></li>
+        <li><span class="sep" aria-hidden="true">/</span></li>
+        <li class="current" aria-current="page">Портфолио</li>
+    </ul>
+
+    <section class="hero">
+        <div>
+            <h1>Истории,<br>сохранённые<br>в кадре</h1>
+        </div>
+        <p class="hero-text">
+            Каждая фотография — отдельная история, настроение и эмоция.
+            Здесь собраны работы, созданные в пространстве FRAMESPACE.
+            Вдохновляйтесь и находите идеи для собственной съёмки.
+        </p>
+    </section>
+
+    <section class="portfolio-toolbar">
+        <div class="filters" role="group" aria-label="Фильтр работ">
+            <button class="filter active" data-filter="all" aria-pressed="true">Все работы</button>
+            <button class="filter" data-filter="portrait" aria-pressed="false">Портреты</button>
+            <button class="filter" data-filter="love" aria-pressed="false">Love Story</button>
+            <button class="filter" data-filter="fashion" aria-pressed="false">Fashion</button>
+            <button class="filter" data-filter="content" aria-pressed="false">Контент</button>
+        </div>
+        <span class="counter" id="counter">06 работ</span>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <article class="gallery-item" data-category="love">
+            <img src="img/портфолио 1.jpg" alt="Свадебная фотосессия пары в студии" loading="lazy">
+            <div class="gallery-caption">
+                <h3>Особый день</h3>
+                <span>Свадебная съёмка</span>
+            </div>
+        </article>
+
+        <article class="gallery-item" data-category="portrait">
+            <img src="img/портфолио 2.jpg" alt="Живой портрет девушки в движении" loading="lazy">
+            <div class="gallery-caption">
+                <h3>Живые эмоции</h3>
+                <span>Живая съёмка</span>
+            </div>
+        </article>
+
+        <article class="gallery-item" data-category="love">
+            <img src="img/портфолио 3.jpg" alt="Совместная фотосессия пары в интерьере" loading="lazy">
+            <div class="gallery-caption">
+                <h3>Моменты вдвоём</h3>
+                <span>Совместная съёмка</span>
+            </div>
+        </article>
+
+        <article class="gallery-item" data-category="portrait">
+            <img src="img/портфолио 4.jpg" alt="Семейная съёмка мамы и ребёнка" loading="lazy">
+            <div class="gallery-caption">
+                <h3>Тёплая история</h3>
+                <span>Семейная съёмка</span>
+            </div>
+        </article>
+
+        <article class="gallery-item" data-category="content">
+            <img src="img/портфолио 5.jpg" alt="Контент-съёмка для блога в студии" loading="lazy">
+            <div class="gallery-caption">
+                <h3>Личный бренд</h3>
+                <span>Контент-съёмка</span>
+            </div>
+        </article>
+
+        <article class="gallery-item" data-category="fashion">
+            <img src="img/портфолио 6.jpg" alt="Крупный бьюти-портрет в естественном свете" loading="lazy">
+            <div class="gallery-caption">
+                <h3>Блики и детали</h3>
+                <span>Бьюти-портрет</span>
+            </div>
+        </article>
+    </section>
+</div>
+
+<section class="portfolio-cta">
+    <div class="container cta-inner">
+        <div>
+            <p class="kicker">ВАША ИСТОРИЯ МОЖЕТ БЫТЬ СЛЕДУЮЩЕЙ</p>
+            <h2>Создадим ваш особенный кадр</h2>
+            <p>Выберите зал, расскажите об идее — мы поможем воплотить её в жизнь.</p>
+        </div>
+        <a href="bron.html" class="uiverse-btn">Забронировать съёмку <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-logo-wrap">
+                <a href="index.html" class="footer-logo">F</a>
+                <div class="footer-brand-text">FRAMESPACE</div>
+            </div>
+
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="index.html">Главная</a>
+                <a href="zaly.html">Залы</a>
+                <a href="price.html">Цены</a>
+                <a href="bron.html">Бронирование</a>
+                <a href="services.html">Услуги</a>
+                <a href="portfolio.html">Портфолио</a>
+                <a href="team.html">Специалисты</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+
+            <div class="footer-contacts">
+                <div class="footer-socials">
+                    <a href="https://max.ru" target="_blank" rel="noopener" title="MAX" aria-label="MAX">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    </a>
+                    <a href="https://t.me/ваш_никнейм" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </a>
+                    <a href="https://vk.com/ваша_группа" target="_blank" rel="noopener" title="ВКонтакте" aria-label="ВКонтакте">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.343 1.264 2.143 1.824.605.423 1.064.33 1.064.33l2.137-.03s1.118-.07.588-.956c-.044-.073-.31-.656-1.593-1.86-1.341-1.257-1.162-1.054.454-3.234.984-1.324 1.378-2.132 1.255-2.478-.117-.329-.836-.242-.836-.242l-2.404.015s-.178-.025-.31.055c-.13.078-.212.263-.212.263s-.38 1.02-.888 1.887c-1.07 1.834-1.498 1.932-1.673 1.819-.415-.269-.311-1.084-.311-1.663 0-1.81.272-2.565-.533-2.76-.267-.064-.463-.106-1.144-.113-.874-.01-1.614.003-2.033.208-.279.137-.495.442-.364.46.162.022.528.1.723.364.25.34.242 1.106.242 1.106s.143 2.13-.337 2.393c-.33.182-.783-.19-1.756-1.893-.497-.863-.872-1.818-.872-1.818s-.072-.178-.202-.273c-.157-.115-.376-.151-.376-.151l-2.283.015s-.343.01-.469.16c-.112.134-.008.41-.008.41s1.788 4.205 3.813 6.323c1.857 1.94 3.966 1.812 3.966 1.812h.957z"/></svg>
+                    </a>
+                </div>
+                <div class="footer-info">
+                    <p><a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+                    <p><a href="mailto:foto.ufa@gmail.com">foto.ufa@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p><a href="privacy.html">Политика конфиденциальности</a> &copy; 2026 Фотостудия FrameSpace.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">&times;</button>
+    <img id="lightbox-image" src="" alt="">
+</div>
+
+<!-- ЧАТ-БОТ -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Открыть чат-бота" aria-expanded="false">💬</button>
+<div class="chat-window" id="chatWindow" role="dialog" aria-label="Чат-бот FrameSpace" aria-modal="false">
+    <div class="chat-head">
+        <div><strong>Ассистент FRAMESPACE</strong><br><span>онлайн 24/7</span></div>
+        <button id="chatClose" type="button" aria-label="Закрыть чат">×</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+        <div class="chat-msg bot">Здравствуйте! 👋 Я помогу подобрать референсы и оформить бронь. Что вас интересует?</div>
+    </div>
+    <div class="chat-quick" id="chatQuick">
+        <button type="button" data-q="Какие залы есть?">Какие залы есть?</button>
+        <button type="button" data-q="Как забронировать?">Как забронировать?</button>
+        <button type="button" data-q="Режим работы">Режим работы</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Напишите сообщение..." aria-label="Сообщение чат-боту">
+        <button type="submit">Отправить</button>
+    </form>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+const body = document.body;
+
+/* Активная страница */
+const path = location.pathname.split('/').pop() || 'index.html';
+document.querySelectorAll('#main-nav a, .footer-nav a').forEach(link => {
+    const href = link.getAttribute('href'); if (!href) return;
+    if (href.split('/').pop() === path) {
+        link.classList.add('active');
+        link.setAttribute('aria-current','page');
+    }
+});
+
+/* Меню */
+const menuToggle = document.getElementById('menu-toggle');
+const mainNav = document.getElementById('main-nav');
+if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const opened = mainNav.classList.toggle('mobile-open');
+        menuToggle.setAttribute('aria-expanded', String(opened));
+    });
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        mainNav.classList.remove('mobile-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.addEventListener('click', (e) => {
+        if(mainNav.classList.contains('mobile-open') && !mainNav.contains(e.target) && !menuToggle.contains(e.target)){
+            mainNav.classList.remove('mobile-open');
+            menuToggle.setAttribute('aria-expanded','false');
+        }
+    });
+}
+
+/* Тень шапки */
+const header = document.getElementById('siteHeader');
+function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 12); }
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* Тема */
+const themeToggle = document.getElementById('theme-toggle');
+if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-theme');
+    if (themeToggle) themeToggle.checked = true;
+}
+if (themeToggle) themeToggle.addEventListener('change', () => {
+    body.classList.toggle('dark-theme', themeToggle.checked);
+    localStorage.setItem('theme', themeToggle.checked ? 'dark' : 'light');
+});
+
+/* Фильтры галереи + поиск */
+const items = [...document.querySelectorAll('.gallery-item')];
+const filters = [...document.querySelectorAll('.filter')];
+const counter = document.getElementById('counter');
+const searchBox = document.querySelector('.search-box');
+const searchInput = document.getElementById('site-search');
+
+function updateGallery(filter, query = '') {
+    let visible = 0;
+    items.forEach(item => {
+        const categoryMatch = filter === 'all' || item.dataset.category === filter;
+        const title = item.querySelector('h3').textContent.toLowerCase();
+        const category = item.querySelector('.gallery-caption span').textContent.toLowerCase();
+        const searchMatch = !query || title.includes(query) || category.includes(query);
+        const show = categoryMatch && searchMatch;
+        item.classList.toggle('hidden', !show);
+        if (show) visible++;
+    });
+    if (counter) {
+        counter.textContent = String(visible).padStart(2, '0') + ' ' +
+            (visible === 1 ? 'работа' : (visible > 1 && visible < 5 ? 'работы' : 'работ'));
+    }
+}
+
+filters.forEach(button => {
+    button.addEventListener('click', () => {
+        filters.forEach(btn => {
+            btn.classList.toggle('active', btn === button);
+            btn.setAttribute('aria-pressed', String(btn === button));
+        });
+        updateGallery(button.dataset.filter, searchInput ? searchInput.value.toLowerCase().trim() : '');
+    });
+});
+
+if (searchInput) {
+    searchInput.addEventListener('input', e => {
+        const active = document.querySelector('.filter.active');
+        const value = e.target.value.toLowerCase().trim();
+        if (searchBox) searchBox.classList.toggle('has-value', value.length > 0);
+        updateGallery(active.dataset.filter, value);
+    });
+    /* Раскрытие поиска по тапу на мобильном */
+    if (searchBox) searchBox.addEventListener('click', () => searchInput.focus());
+    searchInput.addEventListener('keydown', e => { if (e.key === 'Escape') searchInput.blur(); });
+}
+
+/* Lightbox */
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightbox-image');
+
+items.forEach(item => {
+    item.addEventListener('click', () => {
+        const image = item.querySelector('img');
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add('open');
+        body.style.overflow = 'hidden';
+    });
+});
+
+function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightboxImage.src = '';
+    body.style.overflow = '';
+}
+
+document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', event => {
+    if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeLightbox();
+});
+
+/* Чат-бот */
+const chatFab = document.getElementById('chatFab');
+const chatWindow = document.getElementById('chatWindow');
+const chatClose = document.getElementById('chatClose');
+const chatBody = document.getElementById('chatBody');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatQuick = document.getElementById('chatQuick');
+
+function toggleChat(open) {
+    chatWindow.classList.toggle('open', open);
+    chatFab.setAttribute('aria-expanded', String(open));
+}
+if (chatFab) chatFab.addEventListener('click', () => toggleChat(!chatWindow.classList.contains('open')));
+if (chatClose) chatClose.addEventListener('click', () => toggleChat(false));
+
+function addMsg(text, who='bot') {
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + who;
+    div.textContent = text;
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+function botReply(q) {
+    const t = q.toLowerCase();
+    if (t.includes('работ') || t.includes('режим') || t.includes('во сколько')) return 'Студия работает ежедневно с 9:00 до 21:00 (12 часов в день).';
+    if (t.includes('стоим') || t.includes('цен') || t.includes('сколько')) return 'Аренда зала — от 2000 до 3000 ₽/час в зависимости от пространства. Точный прайс смотрите на странице «Цены».';
+    if (t.includes('зал') || t.includes('пространств')) return 'У нас 6 уникальных залов: Белый, Лофт, Журнальный, Минимализм, Пудровый и Гранж. Посмотрите их в разделе «Залы».';
+    if (t.includes('брон') || t.includes('забронир')) return 'Перейдите на страницу «Бронирование» или оставьте заявку здесь — подтвердим дату в течение 15 минут.';
+    return 'Спасибо! Передал вопрос администратору — ответим в течение 15 минут. Или позвоните: +7 (900) 000-00-00.';
+}
+function handleSend(text) {
+    if (!text.trim()) return;
+    addMsg(text, 'user');
+    chatInput.value = '';
+    setTimeout(() => addMsg(botReply(text), 'bot'), 400);
+}
+if (chatForm) chatForm.addEventListener('submit', e => { e.preventDefault(); handleSend(chatInput.value); });
+if (chatQuick) chatQuick.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (btn) handleSend(btn.dataset.q);
+});
+
+})();
+</script>
+
+</body>
+</html>

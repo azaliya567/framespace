@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Контакты фотостудии FRAMESPACE в Уфе: адрес, телефон, часы работы, форма обратной связи.">
+<meta name="theme-color" content="#FDF9E7">
+<title>Контакты — FRAMESPACE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --color-cream: #FDF9E7;
+  --color-sand: #F8EAD3;
+  --color-caramel: #D29C6A;
+  --color-caramel-deep: #A9743F;
+  --color-text-dark: #3E3A2D;
+  --color-text-light: #7A7566;
+  --color-black: #1A1816;
+  --line: rgba(62,58,45,.16);
+  --header-line: #CBD5E1;
+  --ease: cubic-bezier(.22,.68,.24,1);
+  --glass: rgba(255,255,255,.72);
+  --glass-border: rgba(255,255,255,.6);
+  --shadow-soft: 0 10px 30px rgba(62,58,45,.08);
+  --shadow-deep: 0 24px 60px rgba(62,58,45,.16);
+  --header-height: 80px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text-dark);
+  background: var(--color-cream);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color .4s var(--ease), color .4s var(--ease);
+}
+
+body.dark-theme {
+  --color-cream: #1A1816;
+  --color-sand: #25211D;
+  --color-text-dark: #F4EFE9;
+  --color-text-light: #A09A95;
+  --color-caramel: #D8A472;
+  --color-caramel-deep: #C89462;
+  --line: rgba(244,239,233,.17);
+  --header-line: rgba(255,255,255,.09);
+  --glass: rgba(45,41,38,.72);
+  --glass-border: rgba(255,255,255,.08);
+}
+
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 400; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--color-caramel); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-caramel); outline-offset: 3px; border-radius: 4px; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--color-caramel) rgba(62,58,45,.08); }
+::-webkit-scrollbar { width: 11px; }
+::-webkit-scrollbar-track { background: rgba(62,58,45,.06); }
+::-webkit-scrollbar-thumb { background: var(--color-caramel); border-radius: 20px; border: 3px solid var(--color-cream); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-caramel-deep); }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.animate-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.animate-on-scroll.visible { opacity: 1; transform: none; }
+
+/* === ШАПКА === */
+header {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 0 max(40px, calc((100% - 1440px) / 2 + 60px)); height: 80px;
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--header-line);
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.3s;
+}
+header.scrolled { box-shadow: var(--shadow-soft); }
+
+.logo {
+  font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400;
+  letter-spacing: -2px; text-decoration: none; color: var(--color-text-dark);
+  flex: none; line-height: 1; border: none; outline: none; box-shadow: none;
+}
+.logo:focus { outline: none; }
+.logo:focus-visible { outline: 2px solid var(--color-caramel); outline-offset: 4px; border-radius: 4px; }
+.logo-mark { color: var(--color-caramel); }
+
+nav ul { display: flex; list-style: none; gap: clamp(8px,1.5vw,20px); align-items: center; }
+nav a {
+  text-decoration: none; color: var(--color-text-light);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;
+  transition: color 0.3s; position: relative; padding-bottom: 4px;
+  white-space: nowrap; display: block;
+}
+nav a::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  height: 2px; width: 100%; background: var(--color-caramel);
+  border-radius: 2px; transform: scaleX(0); transform-origin: right;
+  transition: transform .35s var(--ease);
+}
+nav a:hover { color: var(--color-text-dark); }
+nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+nav a.active { font-weight: 600; color: var(--color-text-dark); }
+nav a.active::after { transform: scaleX(1); }
+body.dark-theme nav a.active { color: var(--color-caramel); }
+
+.header-right { display: flex; align-items: center; gap: 12px; flex: none; }
+
+.search-box {
+  display: flex; align-items: center; gap: 6px; background: #FFFFFF;
+  border: 1px solid var(--header-line); border-radius: 20px; padding: 6px 12px; width: 180px;
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.search-box:focus-within { width: 220px; border-color: var(--color-caramel); box-shadow: 0 0 0 3px rgba(210, 156, 106, 0.2); }
+.search-box svg { width: 14px; height: 14px; flex: none; color: var(--color-text-light); }
+.search-box input { border: none; background: transparent; outline: none; width: 100%; font-size: 12px; color: var(--color-text-dark); }
+.search-box input::placeholder { color: var(--color-text-light); }
+body.dark-theme .search-box { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.15); }
+body.dark-theme .search-box input { color: #F4EFE9; }
+
+.uiverse-btn {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--color-black); color: #FFFFFF;
+  padding: 10px 20px; border-radius: 24px;
+  text-decoration: none; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.4px; z-index: 1; white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.uiverse-btn::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 0%; height: 100%;
+  background: var(--color-caramel); z-index: -1;
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 24px;
+}
+.uiverse-btn:hover::before { width: 100%; }
+.uiverse-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(210, 156, 106, 0.35); }
+.uiverse-btn:active { transform: scale(0.96); }
+body.dark-theme .uiverse-btn { background: #F4EFE9; color: #1A1816; }
+body.dark-theme .uiverse-btn:hover { color: #fff; }
+
+.btn-hero { padding: 16px 36px; font-size: 14px; background: var(--color-caramel); }
+.btn-hero::before { background: var(--color-black); }
+
+.theme-switch { position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; flex: none; }
+.theme-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.toggle-track { position: absolute; inset: 0; background-color: #E2E8F0; border-radius: 30px; transition: 0.4s; }
+.toggle-track::before {
+  content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
+  background-color: #FFFFFF; border-radius: 50%;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.4s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 2;
+}
+.theme-switch input:checked + .toggle-track { background-color: #3E3A2D; }
+.theme-switch input:checked + .toggle-track::before { transform: translateX(20px); background-color: var(--color-caramel); }
+
+.menu-toggle {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 36px; height: 36px; border: 1px solid var(--line); background: transparent;
+  padding: 8px; cursor: pointer; flex: none; border-radius: 8px;
+}
+.menu-toggle span { display: block; height: 1px; width: 100%; background: var(--color-text-dark); transition: transform 0.25s; }
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+/* === КОНТЕНТ === */
+.container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; padding: 0 40px; }
+
+.room-hero { padding: 140px 0 80px; position: relative; }
+.room-hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(720px 420px at 94% -8%, rgba(210,156,106,.14), transparent 62%);
+}
+.breadcrumbs {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 9px; list-style: none;
+  font-size: 10px; text-transform: uppercase; letter-spacing: .16em; color: var(--color-text-light);
+  margin-bottom: 28px; animation: fadeInUp .6s var(--ease) both;
+}
+.breadcrumbs li { display: flex; align-items: center; gap: 9px; }
+.breadcrumbs a { color: var(--color-text-light); transition: color .3s; }
+.breadcrumbs a:hover { color: var(--color-caramel); }
+.breadcrumbs .sep { opacity: .45; }
+.breadcrumbs .current { color: var(--color-text-dark); font-weight: 600; }
+
+.room-title { font-size: clamp(40px, 6vw, 72px); margin-bottom: 16px; letter-spacing: -2px; line-height: 1.04; animation: fadeInUp .8s var(--ease) .12s both; }
+.room-title em { color: var(--color-caramel); font-style: italic; }
+.hero-sub { font-size: 15px; color: var(--color-text-light); max-width: 520px; line-height: 1.8; animation: fadeInUp .8s var(--ease) .24s both; }
+
+.contact-info { padding: 0 0 80px; }
+.contact-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 40px; }
+.contact-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 32px 28px;
+  transition: transform .4s var(--ease), border-color .3s, box-shadow .4s;
+}
+body.dark-theme .contact-card { background: #25221f; }
+.contact-card:hover { transform: translateY(-6px); border-color: var(--color-caramel); box-shadow: 0 16px 40px rgba(62,58,45,.1); }
+.contact-icon {
+  width: 48px; height: 48px; border-radius: 14px; background: var(--color-sand);
+  display: grid; place-items: center; margin-bottom: 20px; transition: transform .4s var(--ease);
+}
+.contact-card:hover .contact-icon { transform: rotate(-6deg) scale(1.08); }
+.contact-icon svg { width: 22px; height: 22px; color: var(--color-caramel); }
+.contact-card h3 { font-size: 22px; margin-bottom: 10px; }
+.contact-card p { font-size: 13px; color: var(--color-text-light); line-height: 1.7; margin-bottom: 6px; }
+.contact-card a { color: var(--color-text-dark); transition: color .3s; }
+.contact-card a:hover { color: var(--color-caramel); }
+
+.map-section { padding: 0 40px 80px; }
+.map-wrap {
+  max-width: 1200px; margin: 0 auto; border-radius: 24px; overflow: hidden;
+  border: 1px solid var(--line); background: var(--color-sand);
+  display: grid; grid-template-columns: 1fr 1.4fr; min-height: 480px;
+}
+.map-info { padding: 48px 40px; display: flex; flex-direction: column; justify-content: center; }
+.map-info h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 18px; letter-spacing: -1px; }
+.map-info h2 em { color: var(--color-caramel); font-style: italic; }
+.map-info p { font-size: 13px; color: var(--color-text-light); line-height: 1.8; margin-bottom: 14px; }
+.map-info .address { font-size: 14px; color: var(--color-text-dark); font-weight: 500; margin-bottom: 20px; }
+.map-link {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--color-text-dark); border-bottom: 1px solid var(--color-caramel);
+  padding-bottom: 4px; transition: .3s; width: fit-content;
+}
+.map-link:hover { color: var(--color-caramel); letter-spacing: .18em; }
+.map-link svg { width: 14px; height: 14px; }
+.map-frame { position: relative; min-height: 480px; background: var(--color-sand); aspect-ratio: 4 / 3; }
+.map-frame iframe { width: 100%; height: 100%; border: 0; display: block; filter: saturate(.85) contrast(1.05); }
+
+.form-section { padding: 0 40px 100px; }
+.form-wrap {
+  max-width: 1200px; margin: 0 auto; background: var(--color-sand); border-radius: 28px;
+  padding: 64px 56px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: start;
+  position: relative; overflow: hidden;
+}
+.form-wrap::before {
+  content: ''; position: absolute; top: -40%; right: -18%; width: 420px; height: 420px; border-radius: 50%;
+  background: radial-gradient(circle, var(--color-caramel) 0%, transparent 70%); opacity: .14; pointer-events: none;
+}
+.form-wrap > * { position: relative; z-index: 1; }
+.form-heading .kicker { font-size: 10px; text-transform: uppercase; letter-spacing: .16em; color: var(--color-caramel); margin-bottom: 18px; }
+.form-heading h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 18px; letter-spacing: -1px; }
+.form-heading h2 em { color: var(--color-caramel); font-style: italic; }
+.form-heading p { font-size: 13px; color: var(--color-text-light); line-height: 1.8; max-width: 420px; }
+.form-heading .contact-line { margin-top: 24px; font-size: 12px; color: var(--color-text-light); }
+.form-heading .contact-line a { color: var(--color-text-dark); border-bottom: 1px solid var(--color-caramel); transition: .3s; }
+.form-heading .contact-line a:hover { color: var(--color-caramel); }
+
+.contact-form { display: grid; gap: 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form-field { display: flex; flex-direction: column; gap: 7px; }
+.form-field label { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-light); font-weight: 500; }
+.form-field input, .form-field select, .form-field textarea {
+  width: 100%; padding: 14px 16px; border: 1px solid var(--line); background: rgba(255,255,255,.6);
+  border-radius: 12px; font-size: 13px; color: var(--color-text-dark); outline: none;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+}
+body.dark-theme .form-field input, body.dark-theme .form-field select, body.dark-theme .form-field textarea {
+  background: rgba(255,255,255,.08); color: #F4EFE9; border-color: rgba(255,255,255,.15);
+}
+.form-field textarea { resize: vertical; min-height: 120px; font-family: inherit; line-height: 1.6; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  border-color: var(--color-caramel); background: #fff; box-shadow: 0 0 0 3px rgba(210,156,106,.15);
+}
+body.dark-theme .form-field input:focus, body.dark-theme .form-field textarea:focus { background: #25221f; }
+.form-field .error-text { font-size: 10px; color: #c85a5a; display: none; }
+.form-field.has-error .error-text { display: block; }
+.form-field.has-error input, .form-field.has-error textarea { border-color: #c85a5a; }
+
+.form-submit { display: flex; align-items: center; gap: 16px; margin-top: 6px; flex-wrap: wrap; }
+.form-submit .uiverse-btn { padding: 14px 32px; font-size: 12px; }
+.form-consent { font-size: 10px; color: var(--color-text-light); line-height: 1.6; max-width: 320px; }
+.form-consent a { color: var(--color-caramel); border-bottom: 1px solid transparent; transition: .3s; }
+.form-consent a:hover { border-bottom-color: var(--color-caramel); }
+
+.form-message {
+  display: none; padding: 14px 18px; border-radius: 12px; font-size: 12px; line-height: 1.6; margin-top: 8px;
+}
+.form-message.show { display: block; animation: fadeInUp .4s var(--ease); }
+.form-message.success { background: rgba(94,140,97,.12); color: #3d6a40; border: 1px solid rgba(94,140,97,.3); }
+.form-message.error { background: rgba(200,90,90,.1); color: #8a3a3a; border: 1px solid rgba(200,90,90,.3); }
+body.dark-theme .form-message.success { background: rgba(94,140,97,.18); color: #9ec9a1; }
+body.dark-theme .form-message.error { background: rgba(200,90,90,.15); color: #e0a0a0; }
+
+/* === ПОДВАЛ === */
+.site-footer { background: #EFECE6; padding: 54px 24px 26px; border-top: 1px solid var(--line); }
+body.dark-theme .site-footer { background: #161412; border-top-color: #33302D; }
+.footer-container, .footer-bottom { max-width: 1260px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 35px; }
+.footer-logo-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 400; color: var(--color-text-dark); line-height: 1; margin-bottom: 5px; letter-spacing: -3px; }
+.footer-brand-text { font-size: 9px; color: var(--color-text-light); text-transform: uppercase; letter-spacing: .25em; }
+.footer-nav { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.footer-nav a { font-size: 11px; line-height: 1.85; transition: color .3s, transform .3s; width: fit-content; }
+.footer-nav a:hover { color: var(--color-caramel); transform: translateX(3px); }
+.footer-nav a.active { color: var(--color-caramel); font-weight: 600; }
+.footer-contacts { display: flex; align-items: flex-start; justify-content: flex-end; gap: 32px; }
+.footer-socials { display: flex; gap: 12px; }
+.footer-socials a { display: flex; align-items: center; justify-content: center; transition: color .3s, transform .3s; }
+.footer-socials a:hover { color: var(--color-caramel); transform: translateY(-3px); }
+.footer-socials svg { width: 20px; height: 20px; }
+.footer-info { text-align: left; line-height: 1.95; font-size: 11px; }
+.footer-info a { transition: color .3s; }
+.footer-info a:hover { color: var(--color-caramel); }
+.footer-bottom { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 35px; text-align: center; font-size: 10px; color: var(--color-text-light); }
+
+/* === ЧАТ-БОТ === */
+.chat-fab {
+  position: fixed; right: 24px; bottom: 24px; z-index: 120; width: 58px; height: 58px; border-radius: 50%;
+  background: var(--color-black); color: #fff; font-size: 22px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 12px 30px rgba(26,24,22,.35); transition: transform .25s var(--ease), background .3s;
+}
+.chat-fab:hover { transform: translateY(-3px) scale(1.04); background: var(--color-caramel); }
+.chat-window {
+  position: fixed; right: 24px; bottom: 94px; z-index: 120; width: min(360px, calc(100vw - 32px)); max-height: min(520px, 70vh);
+  display: flex; flex-direction: column; background: var(--glass);
+  backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--glass-border); border-radius: 22px; box-shadow: var(--shadow-deep); overflow: hidden;
+  opacity: 0; transform: translateY(16px) scale(.97); pointer-events: none; transition: opacity .28s var(--ease), transform .28s var(--ease);
+}
+.chat-window.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.chat-head { padding: 16px 18px; background: var(--color-black); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+.chat-head strong { font-size: 14px; }
+.chat-head span { font-size: 11px; opacity: .7; }
+.chat-head button { color: #fff; font-size: 20px; line-height: 1; }
+.chat-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.chat-msg { max-width: 82%; padding: 10px 14px; border-radius: 16px; font-size: 13px; line-height: 1.5; }
+.chat-msg.bot { background: rgba(255,255,255,.85); border: 1px solid var(--glass-border); align-self: flex-start; }
+.chat-msg.user { background: var(--color-caramel); color: #fff; align-self: flex-end; }
+body.dark-theme .chat-msg.bot { background: rgba(60,56,52,.9); color: #F4EFE9; }
+.chat-quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.chat-quick button { font-size: 12px; padding: 7px 12px; border-radius: 20px; border: 1px solid var(--color-caramel); color: var(--color-text-dark); background: rgba(255,255,255,.7); transition: .25s; }
+.chat-quick button:hover { background: var(--color-caramel); color: #fff; }
+.chat-form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.chat-form input { flex: 1; border: 1px solid var(--header-line); border-radius: 20px; padding: 9px 14px; font-size: 13px; background: rgba(255,255,255,.8); outline: none; }
+.chat-form input:focus { border-color: var(--color-caramel); }
+body.dark-theme .chat-form input { background: rgba(255,255,255,.08); color: #F4EFE9; border-color: rgba(255,255,255,.15); }
+.chat-form button { padding: 9px 16px; border-radius: 20px; background: var(--color-black); color: #fff; font-size: 12px; }
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1180px) {
+  header { padding: 0 24px; }
+  nav ul { gap: 12px; }
+  nav a { font-size: 10px; }
+  .search-box { width: 150px; }
+  .search-box:focus-within { width: 180px; }
+  .container { padding: 0 24px; }
+  .contact-grid { padding: 0 24px; }
+  .map-section, .form-section { padding-left: 24px; padding-right: 24px; }
+}
+
+@media (max-width: 1050px) {
+  .search-box { width: 130px; padding: 6px 10px; }
+  .search-box input { font-size: 11px; }
+  .uiverse-btn { padding: 8px 14px; font-size: 11px; }
+}
+
+/* Планшеты и мобильные: бургер-меню */
+@media (max-width: 1024px) {
+  header { gap: 12px; }
+  .header-right { margin-left: auto; gap: 10px; }
+  .menu-toggle { display: flex !important; order: 5; width: 38px; height: 38px; }
+
+  header nav#main-nav {
+    display: none !important; position: absolute !important;
+    top: var(--header-height) !important; left: 0 !important; right: 0 !important;
+    background: var(--color-cream) !important; padding: 20px 24px !important;
+    border-bottom: 1px solid var(--line) !important;
+    box-shadow: 0 16px 40px rgba(62,58,45,.12) !important;
+    max-height: calc(100vh - var(--header-height)) !important; overflow-y: auto !important; z-index: 99 !important;
+  }
+  body.dark-theme header nav#main-nav { background: #1A1816 !important; }
+  header nav#main-nav.mobile-open { display: block !important; }
+  header nav#main-nav ul { display: flex !important; flex-direction: column !important; gap: 16px !important; align-items: flex-start !important; }
+  header nav#main-nav a { font-size: 14px !important; padding: 6px 0 !important; }
+
+  .site-footer { padding-bottom: 96px; } /* чтобы кнопка чата не закрывала подвал */
+}
+
+@media (max-width: 1000px) {
+  .map-wrap { grid-template-columns: 1fr; }
+  .map-frame { min-height: 360px; }
+  .form-wrap { grid-template-columns: 1fr; gap: 40px; padding: 48px 36px; }
+}
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .room-hero { padding: 110px 0 60px; }
+  .map-info { padding: 36px 28px; }
+  .form-wrap { padding: 40px 24px; gap: 32px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* Мобильные */
+@media (max-width: 800px) {
+  :root { --header-height: 70px; }
+  header { height: var(--header-height); padding: 0 12px; gap: 8px; }
+  .logo { font-size: 28px; }
+  .header-right { gap: 8px; }
+  header nav#main-nav { padding: 20px 16px !important; }
+
+  /* Поиск: иконка, по тапу раскрывается поверх шапки */
+  .search-box { width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%; cursor: pointer; }
+  .search-box svg { width: 16px; height: 16px; }
+  .search-box input { width: 0; flex: 0 0 0; padding: 0; font-size: 16px; }
+  .search-box:focus-within {
+    position: absolute; left: 12px; right: 12px; top: 16px;
+    width: auto; height: 38px; padding: 0 14px;
+    justify-content: flex-start; border-radius: 20px; z-index: 5;
+  }
+  .search-box:focus-within input { width: 100%; flex: 1; }
+  body.dark-theme .search-box:focus-within { background: #2A2623; }
+
+  /* Кнопка «Забронировать» */
+  header .uiverse-btn { height: 38px; padding: 0 14px; font-size: 11px; letter-spacing: .2px; }
+  header .uiverse-btn span { display: none; }
+
+  .theme-switch { width: 38px; height: 20px; }
+  .toggle-track::before { height: 14px; width: 14px; left: 3px; bottom: 3px; }
+  .theme-switch input:checked + .toggle-track::before { transform: translateX(18px); }
+
+  /* Контент */
+  .container, .contact-grid { padding: 0 16px; }
+  .map-section, .form-section { padding-left: 16px; padding-right: 16px; }
+
+  /* Подвал */
+  .site-footer { padding: 44px 20px 96px; }
+  .footer-grid { grid-template-columns: 1fr !important; text-align: left !important; gap: 28px !important; }
+  .footer-logo-wrap { align-items: flex-start !important; }
+  .footer-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; width: 100%; }
+  .footer-nav a { font-size: 13px; line-height: 2; }
+  .footer-contacts { flex-direction: column !important; gap: 16px !important; justify-content: flex-start !important; align-items: flex-start !important; }
+  .footer-info { text-align: left !important; font-size: 13px; }
+  .footer-socials svg { width: 24px; height: 24px; }
+  .footer-bottom { margin-top: 28px; }
+
+  /* Чат-бот */
+  .chat-fab { right: 16px; bottom: 16px; width: 52px; height: 52px; font-size: 20px; }
+  .chat-window {
+    right: 16px; bottom: 78px; width: calc(100vw - 32px);
+    max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px);
+  }
+  .chat-form input { font-size: 16px; }
+}
+
+@media (max-width: 600px) {
+  .room-title { letter-spacing: -1px; }
+  .breadcrumbs { font-size: 9px; gap: 7px; margin-bottom: 22px; }
+  .hero-sub { font-size: 13px; }
+  .contact-card { padding: 26px 22px; }
+  .map-info { padding: 30px 22px; }
+  .form-wrap { padding: 34px 20px; border-radius: 22px; }
+  .form-heading h2 { font-size: 32px; }
+}
+
+@media (max-width: 360px) {
+  header .uiverse-btn { padding: 0 10px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .animate-on-scroll { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <a href="index.html" class="logo" aria-label="FrameSpace — главная">F</a>
+
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+    <span></span><span></span>
+  </button>
+
+  <nav id="main-nav" aria-label="Основная навигация">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="zaly.html">Залы</a></li>
+      <li><a href="price.html">Цены</a></li>
+      <li><a href="bron.html">Бронирование</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="portfolio.html">Портфолио</a></li>
+      <li><a href="team.html">Специалисты</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-right">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="text" id="site-search" placeholder="Поиск..." aria-label="Поиск по сайту" autocomplete="off">
+    </div>
+    <a href="bron.html" class="uiverse-btn">Забронировать <span aria-hidden="true">↗</span></a>
+    <label class="theme-switch" title="Сменить тему">
+      <input type="checkbox" id="theme-toggle" aria-label="Тёмная тема">
+      <span class="toggle-track"></span>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="room-hero">
+    <div class="container">
+      <ul class="breadcrumbs" aria-label="Навигационная цепочка">
+        <li><a href="index.html">Главная</a></li>
+        <li><span class="sep" aria-hidden="true">/</span></li>
+        <li class="current" aria-current="page">Контакты</li>
+      </ul>
+      <h1 class="room-title">Свяжитесь с нами</h1>
+      <p class="hero-sub">Мы всегда на связи — ответим на вопросы, поможем выбрать зал и подскажем лучшее время для съёмки.</p>
+    </div>
+  </section>
+
+  <section class="contact-info">
+    <div class="contact-grid">
+      <div class="contact-card animate-on-scroll">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Адрес студии</h3>
+        <p class="address">г. Уфа, ул. Ленина, 25<br>3 этаж, студия 312</p>
+        <p>Вход со двора, домофон 312</p>
+      </div>
+
+      <div class="contact-card animate-on-scroll">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <h3>Телефон и почта</h3>
+        <p><a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+        <p><a href="mailto:foto.ufa@gmail.com">foto.ufa@gmail.com</a></p>
+        <p style="margin-top:10px;font-size:11px">Отвечаем в течение 15 минут в рабочее время</p>
+      </div>
+
+      <div class="contact-card animate-on-scroll">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Часы работы</h3>
+        <p>Ежедневно: <strong>9:00 – 21:00</strong></p>
+        <p>Без выходных и праздников</p>
+        <p style="margin-top:10px;font-size:11px">Максимальная длительность съёмки — 6 часов</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section">
+    <div class="map-wrap animate-on-scroll">
+      <div class="map-info">
+        <h2>Мы в Уфе</h2>
+        <p class="address">ул. Ленина, 25 · 3 этаж · студия 312</p>
+        <p>5 минут пешком от остановки «Центральный рынок».</p>
+        <a href="https://yandex.ru/maps/?text=Уфа+улица+Ленина+25" target="_blank" rel="noopener" class="map-link">
+          Построить маршрут
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=55.967797%2C54.738777&z=16&pt=55.967797%2C54.738777%2Cpm2rdm" loading="lazy" allowfullscreen title="Карта расположения студии FRAMESPACE" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="form-wrap animate-on-scroll">
+      <div class="form-heading">
+        <p class="kicker">НАПИШИТЕ НАМ</p>
+        <h2>Остались вопросы?</h2>
+        <p>Расскажите о вашей идее — мы подскажем подходящий зал, время и формат съёмки. Отвечаем в течение 15 минут в рабочее время.</p>
+        <p class="contact-line">Или напишите напрямую: <a href="mailto:foto.ufa@gmail.com">foto.ufa@gmail.com</a></p>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="c-name">Имя *</label>
+            <input id="c-name" type="text" placeholder="Как к вам обращаться?" required>
+            <span class="error-text">Пожалуйста, укажите имя</span>
+          </div>
+          <div class="form-field">
+            <label for="c-phone">Телефон *</label>
+            <input id="c-phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+            <span class="error-text">Укажите корректный телефон</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="c-email">Электронная почта</label>
+            <input id="c-email" type="email" placeholder="name@example.com">
+            <span class="error-text">Проверьте формат email</span>
+          </div>
+          <div class="form-field">
+            <label for="c-topic">Тема обращения</label>
+            <select id="c-topic">
+              <option value="general">Общий вопрос</option>
+              <option value="booking">Бронирование зала</option>
+              <option value="cooperation">Сотрудничество</option>
+              <option value="price">Уточнение цены</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="c-message">Сообщение *</label>
+          <textarea id="c-message" placeholder="Расскажите о вашей идее, желаемой дате и формате съёмки..." required></textarea>
+          <span class="error-text">Напишите хотя бы пару слов</span>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="uiverse-btn">Отправить сообщение <span aria-hidden="true">↗</span></button>
+          <p class="form-consent">Нажимая кнопку, вы соглашаетесь с <a href="rules.html">политикой конфиденциальности</a> и обработкой персональных данных.</p>
+        </div>
+
+        <div id="formMessage" class="form-message" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-logo-wrap">
+        <a href="index.html" class="footer-logo">F</a>
+        <div class="footer-brand-text">FRAMESPACE</div>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="zaly.html">Залы</a>
+        <a href="price.html">Цены</a>
+        <a href="bron.html">Бронирование</a>
+        <a href="services.html">Услуги</a>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="team.html">Специалисты</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="footer-contacts">
+        <div class="footer-socials">
+          <a href="https://max.ru" target="_blank" rel="noopener" title="MAX" aria-label="MAX">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </a>
+          <a href="https://t.me/ваш_никнейм" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </a>
+          <a href="https://vk.com/ваша_группа" target="_blank" rel="noopener" title="ВКонтакте" aria-label="ВКонтакте">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.343 1.264 2.143 1.824.605.423 1.064.33 1.064.33l2.137-.03s1.118-.07.588-.956c-.044-.073-.31-.656-1.593-1.86-1.341-1.257-1.162-1.054.454-3.234.984-1.324 1.378-2.132 1.255-2.478-.117-.329-.836-.242-.836-.242l-2.404.015s-.178-.025-.31.055c-.13.078-.212.263-.212.263s-.38 1.02-.888 1.887c-1.07 1.834-1.498 1.932-1.673 1.819-.415-.269-.311-1.084-.311-1.663 0-1.81.272-2.565-.533-2.76-.267-.064-.463-.106-1.144-.113-.874-.01-1.614.003-2.033.208-.279.137-.495.442-.364.46.162.022.528.1.723.364.25.34.242 1.106.242 1.106s.143 2.13-.337 2.393c-.33.182-.783-.19-1.756-1.893-.497-.863-.872-1.818-.872-1.818s-.072-.178-.202-.273c-.157-.115-.376-.151-.376-.151l-2.283.015s-.343.01-.469.16c-.112.134-.008.41-.008.41s1.788 4.205 3.813 6.323c1.857 1.94 3.966 1.812 3.966 1.812h.957z"/></svg>
+          </a>
+        </div>
+        <div class="footer-info">
+          <p><a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+          <p><a href="mailto:foto.ufa@gmail.com">foto.ufa@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Политика конфиденциальности &copy; 2026 Фотостудия FrameSpace.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-fab" id="chatFab" type="button" aria-label="Открыть чат-бота" aria-expanded="false">💬</button>
+<div class="chat-window" id="chatWindow" role="dialog" aria-label="Чат-бот FrameSpace" aria-labelledby="chatTitle" aria-modal="false">
+  <div class="chat-head">
+    <div id="chatTitle"><strong>Ассистент FRAMESPACE</strong><br><span>онлайн 24/7</span></div>
+    <button id="chatClose" type="button" aria-label="Закрыть чат">×</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">Здравствуйте! Я помогу выбрать зал и оформить бронь. Что вас интересует?</div>
+  </div>
+  <div class="chat-quick" id="chatQuick">
+    <button type="button" data-q="Сколько стоит съёмка?">Сколько стоит съёмка?</button>
+    <button type="button" data-q="Как забронировать зал?">Как забронировать?</button>
+    <button type="button" data-q="Во сколько вы работаете?">Режим работы</button>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Напишите сообщение..." aria-label="Сообщение чат-боту">
+    <button type="submit">Отправить</button>
+  </form>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+const body = document.body;
+const menuToggle = document.getElementById('menu-toggle');
+const mainNav = document.getElementById('main-nav');
+const header = document.getElementById('siteHeader');
+const themeToggle = document.getElementById('theme-toggle');
+
+/* 1. Подсветка активной страницы */
+(function highlightActive() {
+  const path = location.pathname.split(/[\\/]/).pop() || 'index.html';
+  document.querySelectorAll('#main-nav a, .footer-nav a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href) return;
+    const file = href.split('/').pop();
+    if (file === path || (path === '' && file === 'index.html')) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
+  });
+})();
+
+/* 2. Мобильное меню */
+menuToggle.addEventListener('click', function(e){
+  e.stopPropagation();
+  const opened = mainNav.classList.toggle('mobile-open');
+  menuToggle.setAttribute('aria-expanded', String(opened));
+});
+mainNav.querySelectorAll('a').forEach(function(l){
+  l.addEventListener('click', function(){
+    mainNav.classList.remove('mobile-open');
+    menuToggle.setAttribute('aria-expanded','false');
+  });
+});
+document.addEventListener('click', function(e){
+  if(mainNav.classList.contains('mobile-open') && !mainNav.contains(e.target) && !menuToggle.contains(e.target)){
+    mainNav.classList.remove('mobile-open');
+    menuToggle.setAttribute('aria-expanded','false');
+  }
+});
+
+/* 3. Тень шапки */
+function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 12); }
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* 4. Тема */
+if(localStorage.getItem('theme') === 'dark'){ body.classList.add('dark-theme'); themeToggle.checked = true; }
+themeToggle.addEventListener('change', function(){
+  body.classList.toggle('dark-theme', themeToggle.checked);
+  localStorage.setItem('theme', themeToggle.checked ? 'dark' : 'light');
+});
+
+/* 5. Анимация появления */
+const animated = document.querySelectorAll('.animate-on-scroll');
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+    });
+  }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  animated.forEach(function(el){ io.observe(el); });
+} else {
+  animated.forEach(function(el){ el.classList.add('visible'); });
+}
+
+/* 6. Маска телефона */
+const phoneInput = document.getElementById('c-phone');
+phoneInput.addEventListener('input', function(e){
+  const pos = e.target.selectionStart;
+  let v = e.target.value.replace(/\D/g, '');
+  if(v.startsWith('8')) v = '7' + v.slice(1);
+  if(!v.startsWith('7') && v.length > 0) v = '7' + v;
+  v = v.slice(0, 11);
+  let out = '+7';
+  if(v.length > 1) out += ' (' + v.slice(1, 4);
+  if(v.length >= 4) out += ') ' + v.slice(4, 7);
+  if(v.length >= 7) out += '-' + v.slice(7, 9);
+  if(v.length >= 9) out += '-' + v.slice(9, 11);
+  e.target.value = v.length > 1 ? out : '';
+  if (pos !== null) {
+    const p = Math.min(pos, e.target.value.length);
+    e.target.setSelectionRange(p, p);
+  }
+});
+
+/* 7. Валидация формы */
+const form = document.getElementById('contactForm');
+const formMessage = document.getElementById('formMessage');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  form.querySelectorAll('.form-field').forEach(function(f){ f.classList.remove('has-error'); });
+  formMessage.classList.remove('show', 'success', 'error');
+
+  const name = document.getElementById('c-name');
+  const phone = document.getElementById('c-phone');
+  const email = document.getElementById('c-email');
+  const topic = document.getElementById('c-topic');
+  const message = document.getElementById('c-message');
+
+  let valid = true;
+  if(!name.value.trim()){ name.closest('.form-field').classList.add('has-error'); valid = false; }
+  if(!phone.value.trim() || phone.value.replace(/\D/g,'').length < 11){ phone.closest('.form-field').classList.add('has-error'); valid = false; }
+  if(email.value && !email.checkValidity()){ email.closest('.form-field').classList.add('has-error'); valid = false; }
+  if(!message.value.trim()){ message.closest('.form-field').classList.add('has-error'); valid = false; }
+
+  if(!valid){
+    formMessage.textContent = 'Пожалуйста, проверьте выделенные поля.';
+    formMessage.classList.add('show', 'error');
+    return;
+  }
+
+  const topicLabels = { general: 'Общий вопрос', booking: 'Бронирование зала', cooperation: 'Сотрудничество', price: 'Уточнение цены', other: 'Другое' };
+  const subject = encodeURIComponent('Обращение с сайта FrameSpace: ' + topicLabels[topic.value]);
+  const mailBody = encodeURIComponent('Обращение с сайта FrameSpace\n\nТема: ' + topicLabels[topic.value] + '\n\nИмя: ' + name.value.trim() + '\nТелефон: ' + phone.value.trim() + '\nEmail: ' + (email.value.trim() || 'не указан') + '\n\nСообщение:\n' + message.value.trim());
+
+  window.location.href = 'mailto:foto.ufa@gmail.com?subject=' + subject + '&body=' + mailBody;
+  formMessage.textContent = 'Открываем почтовый клиент. Если окно не открылось — напишите нам напрямую на foto.ufa@gmail.com';
+  formMessage.classList.add('show', 'success');
+  form.reset();
+  form.querySelectorAll('.form-field').forEach(function(f){ f.classList.remove('has-error'); });
+});
+
+/* 8. Поиск: переход в каталог по Enter + раскрытие по тапу на мобильном */
+const searchBox = document.querySelector('.search-box');
+const searchInput = document.getElementById('site-search');
+if (searchBox && searchInput) {
+  searchBox.addEventListener('click', function(){ searchInput.focus(); });
+  searchInput.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') {
+      const q = searchInput.value.trim();
+      window.location.href = q ? 'zaly.html?q=' + encodeURIComponent(q) : 'zaly.html';
+    }
+    if (e.key === 'Escape') searchInput.blur();
+  });
+}
+
+/* 9. Чат-бот */
+const chatFab = document.getElementById('chatFab');
+const chatWindow = document.getElementById('chatWindow');
+const chatClose = document.getElementById('chatClose');
+const chatBody = document.getElementById('chatBody');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatQuick = document.getElementById('chatQuick');
+
+function toggleChat(open) {
+  chatWindow.classList.toggle('open', open);
+  chatFab.setAttribute('aria-expanded', String(open));
+}
+chatFab.addEventListener('click', () => toggleChat(!chatWindow.classList.contains('open')));
+chatClose.addEventListener('click', () => toggleChat(false));
+
+document.addEventListener('click', (e) => {
+  if (chatWindow.classList.contains('open') &&
+      !chatWindow.contains(e.target) &&
+      !chatFab.contains(e.target)) {
+    toggleChat(false);
+  }
+});
+
+function addMsg(text, who='bot') {
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + who;
+  div.textContent = text;
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function botReply(q) {
+  const t = q.toLowerCase();
+  if (t.includes('работ') || t.includes('режим') || t.includes('во сколько')) return 'Студия работает ежедневно с 9:00 до 21:00 (12 часов в день).';
+  if (t.includes('стоим') || t.includes('цен') || t.includes('сколько')) return 'Аренда зала — от 2000 до 3000 ₽/час в зависимости от пространства. Точный прайс смотрите на странице «Цены».';
+  if (t.includes('брон') || t.includes('забронир')) return 'Перейдите на страницу «Бронирование» или оставьте заявку здесь — подтвердим дату в течение 15 минут.';
+  if (t.includes('зал')) return 'У нас 6 залов площадью от 25 до 50 м² с панорамными окнами и Profoto.';
+  return 'Спасибо! Передал вопрос администратору — ответим в течение 15 минут. Или позвоните: +7 (900) 000-00-00.';
+}
+
+function handleSend(text) {
+  if (!text.trim()) return;
+  addMsg(text, 'user');
+  chatInput.value = '';
+  setTimeout(() => addMsg(botReply(text), 'bot'), 400);
+}
+
+chatForm.addEventListener('submit', (e) => { e.preventDefault(); handleSend(chatInput.value); });
+chatQuick.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (btn) handleSend(btn.dataset.q);
+});
+
+})();
+</script>
+</body>
+</html>

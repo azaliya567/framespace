@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Каталог залов фотостудии FRAMESPACE в Уфе. Шесть уникальных пространств для фотосъёмок: Белый, Лофт, Журнальный, Минимализм, Пудровый, Гранж.">
+<meta name="keywords" content="фотостудия Уфа, аренда зала, фотосъёмка, циклорама, Loft">
+<title>Наши залы — FRAMESPACE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"PhotographyStudio","name":"FRAMESPACE","description":"Фотостудия с 6 залами в Уфе","address":{"@type":"PostalAddress","streetAddress":"ул. Ленина, 25, студия 312","addressLocality":"Уфа","addressCountry":"RU"},"telephone":"+79000000000","email":"foto.ufa@gmail.com","openingHours":"Mo-Su 09:00-21:00","priceRange":"2000-3000 ₽/час"}
+</script>
+<style>
+
+:root{
+--color-cream:#FDF9E7;--color-sand:#F8EAD3;--color-caramel:#D29C6A;--color-caramel-deep:#B07E4E;
+--color-text-dark:#3E3A2D;--color-text-light:#7A7566;--color-black:#1A1816;
+--line:rgba(62,58,45,.16);--header-line:#CBD5E1;--glass:rgba(255,255,255,.72);
+--glass-border:rgba(255,255,255,.6);
+--ease:cubic-bezier(.22,.68,.24,1);--shadow-soft:0 10px 30px rgba(62,58,45,.08);--shadow-deep:0 24px 60px rgba(62,58,45,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{font-family:'Inter',sans-serif;color:var(--color-text-dark);background:var(--color-cream);transition:background-color .4s,color .4s;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.logo,.footer-logo{font-family:'Playfair Display',serif;font-weight:400}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+img{display:block;max-width:100%}
+::selection{background:var(--color-caramel);color:#fff}
+:focus-visible{outline:2px solid var(--color-caramel);outline-offset:3px;border-radius:4px}
+*{scrollbar-width:thin;scrollbar-color:var(--color-caramel) rgba(62,58,45,.08)}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:rgba(62,58,45,.06)}
+::-webkit-scrollbar-thumb{background:var(--color-caramel);border-radius:20px;border:3px solid var(--color-cream)}
+
+/* ШАПКА */
+header{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:0 max(40px, calc((100% - 1440px) / 2 + 60px));height:80px;
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  background:var(--glass);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--header-line);
+  transition:background .4s,border-color .4s,box-shadow .3s;
+}
+header.scrolled{box-shadow:var(--shadow-soft)}
+.logo{font-family:'Playfair Display',serif;font-size:32px;font-weight:400;letter-spacing:-2px;color:var(--color-text-dark);flex:none;line-height:1;margin:0;padding:0;border:none;outline:none;box-shadow:none}
+.logo:focus{outline:none}
+.logo:focus-visible{outline:2px solid var(--color-caramel);outline-offset:4px;border-radius:4px}
+.logo-mark{color:var(--color-caramel)}
+
+nav ul{display:flex;list-style:none;gap:clamp(8px,1.5vw,20px);align-items:center}
+nav a{color:var(--color-text-light);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:500;transition:color .3s;position:relative;padding-bottom:4px;white-space:nowrap;display:block}
+nav a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--color-caramel);border-radius:2px;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+nav a:hover{color:var(--color-text-dark)}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+nav a.active{font-weight:600;color:var(--color-text-dark)}
+nav a.active::after{transform:scaleX(1)}
+
+.header-right{display:flex;align-items:center;gap:12px;flex:none}
+.search-box{display:flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid var(--header-line);border-radius:20px;padding:6px 12px;width:180px;transition:all .35s cubic-bezier(.25,.8,.25,1)}
+.search-box:focus-within{width:220px;border-color:var(--color-caramel);box-shadow:0 0 0 3px rgba(210,156,106,.2)}
+.search-box svg{width:14px;height:14px;flex:none;color:var(--color-text-light)}
+.search-box input{border:none;background:transparent;outline:none;width:100%;font-size:12px;color:var(--color-text-dark)}
+.search-box input::placeholder{color:var(--color-text-light)}
+
+.uiverse-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--color-black);color:#FFFFFF;padding:10px 20px;border-radius:24px;font-size:12px;font-weight:500;letter-spacing:.4px;z-index:1;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.uiverse-btn::before{content:'';position:absolute;top:0;left:0;width:0%;height:100%;background:var(--color-caramel);z-index:-1;transition:width .35s cubic-bezier(.4,0,.2,1);border-radius:24px}
+.uiverse-btn:hover::before{width:100%}
+.uiverse-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(210,156,106,.35)}
+.uiverse-btn:active{transform:scale(.96)}
+
+.theme-switch{position:relative;display:inline-block;width:44px;height:24px;cursor:pointer;flex:none}
+.theme-switch input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;background-color:#E2E8F0;border-radius:30px;transition:.4s}
+.toggle-track::before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background-color:#FFFFFF;border-radius:50%;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .4s;box-shadow:0 2px 5px rgba(0,0,0,.2);z-index:2}
+.theme-switch input:checked + .toggle-track{background-color:#3E3A2D}
+.theme-switch input:checked + .toggle-track::before{transform:translateX(20px);background-color:var(--color-caramel)}
+
+.menu-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;border:1px solid var(--line);background:transparent;padding:8px;cursor:pointer;flex:none;border-radius:8px}
+.menu-toggle span{display:block;height:1px;width:100%;background:var(--color-text-dark);transition:transform .25s}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3px) rotate(-45deg)}
+
+/* INTRO */
+.breadcrumbs{display:flex;align-items:center;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-light);margin-bottom:24px;list-style:none}
+.breadcrumbs li{display:flex;align-items:center;gap:8px}
+.breadcrumbs a{color:var(--color-text-light);transition:color .3s}
+.breadcrumbs a:hover{color:var(--color-caramel)}
+.breadcrumbs .separator{opacity:.5}
+.breadcrumbs .current{color:var(--color-text-dark);font-weight:500}
+.intro{max-width:1440px;margin:auto;padding:140px 60px 55px;position:relative}
+.intro::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(210,156,106,.15) 0%,transparent 70%);border-radius:50%;filter:blur(40px);pointer-events:none}
+.intro::after{content:'';position:absolute;bottom:-150px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(176,126,78,.1) 0%,transparent 70%);border-radius:50%;filter:blur(40px);pointer-events:none}
+.intro>*{position:relative;z-index:1}
+.intro h1{font-size:clamp(42px,5vw,64px);font-weight:400;line-height:1.1;letter-spacing:-1px;max-width:850px}
+.intro h1 span{color:var(--color-caramel);font-style:italic}
+.intro-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:30px}
+.intro-description{max-width:430px;font-size:13px;line-height:1.9;color:var(--color-text-light)}
+
+/* КАТАЛОГ */
+.catalog{max-width:1440px;margin:auto;padding:20px 60px 110px}
+.catalog-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:35px}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.filter-button{padding:11px 20px;border:1px solid var(--line);background:transparent;color:var(--color-text-light);border-radius:30px;font-size:11px;transition:.3s;cursor:pointer}
+.filter-button:hover,.filter-button.active{background:var(--color-text-dark);color:var(--color-cream);border-color:var(--color-text-dark)}
+.rooms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:55px 28px}
+.room-card{min-width:0;animation:fadeUp .7s ease both}
+.room-image{position:relative;width:100%;aspect-ratio:1.32/1;overflow:hidden;border-radius:5px;background:var(--color-sand)}
+.room-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.room-card:hover .room-image img{transform:scale(1.045)}
+.room-arrow{position:absolute;right:18px;bottom:18px;width:43px;height:43px;border-radius:50%;background:var(--color-cream);display:flex;align-items:center;justify-content:center;font-size:19px;transition:.3s}
+.room-card:hover .room-arrow{background:var(--color-caramel);color:#fff;transform:rotate(45deg)}
+.room-info{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding-top:19px}
+.room-title{font-size:clamp(26px,3vw,38px);font-weight:400;margin-bottom:8px}
+.room-description{font-size:11px;color:var(--color-text-light);letter-spacing:.5px}
+.room-link{margin-top:7px;font-size:10px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid var(--color-caramel);padding-bottom:5px;transition:.3s}
+.room-link:hover{color:var(--color-caramel)}
+.no-results{display:none;text-align:center;padding:70px 20px;color:var(--color-text-light);font-family:'Playfair Display',serif;font-size:25px}
+
+/* БАННЕР */
+.bottom-banner{margin:0 max(24px, calc((100% - 1392px) / 2)) 80px;padding:70px 30px;background:var(--color-sand);text-align:center;border-radius:8px;position:relative;overflow:hidden}
+.bottom-banner::before{content:'';position:absolute;top:-50%;right:-20%;width:400px;height:400px;background:radial-gradient(circle,rgba(210,156,106,.2) 0%,transparent 70%);border-radius:50%}
+.bottom-banner>*{position:relative;z-index:1}
+.bottom-banner .eyebrow{justify-content:center}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--color-caramel);margin-bottom:22px}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--color-caramel)}
+.bottom-banner h2{font-weight:400;font-size:clamp(42px,5vw,64px);line-height:1.1;margin-bottom:18px}
+.bottom-banner p{color:var(--color-text-light);font-size:12px;line-height:1.8;margin-bottom:28px}
+.banner-button{display:inline-block;background:var(--color-text-dark);color:#fff;padding:15px 30px;border-radius:30px;font-size:11px;transition:.3s}
+.banner-button:hover{background:var(--color-caramel);transform:translateY(-3px)}
+/* ПОДВАЛ */
+.site-footer{background:#EFECE6;padding:54px 24px 26px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center}
+.footer-container,.footer-bottom{max-width:1260px;width:100%;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:35px}
+.footer-logo-wrap{display:flex;flex-direction:column;align-items:flex-start}
+.footer-logo{font-size:48px;color:var(--color-text-dark);line-height:1;margin-bottom:4px;letter-spacing:-3px}
+.footer-brand-text{font-size:9px;color:var(--color-text-light);text-transform:uppercase;letter-spacing:.25em}
+.footer-nav{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.footer-nav a{color:var(--color-text-dark);font-size:11px;line-height:1.85;transition:color .3s,transform .3s;width:fit-content}
+.footer-nav a:hover{color:var(--color-caramel);transform:translateX(3px)}
+.footer-nav a.active{color:var(--color-caramel);font-weight:600}
+.footer-contacts{display:flex;align-items:flex-start;justify-content:flex-end;gap:32px;font-size:11px;color:var(--color-text-dark)}
+.footer-socials{display:flex;gap:12px}
+.footer-socials a{display:flex;align-items:center;justify-content:center;transition:transform .3s,color .3s;color:var(--color-text-dark)}
+.footer-socials a:hover{transform:translateY(-3px);color:var(--color-caramel)}
+.footer-socials svg{width:20px;height:20px}
+.footer-info{text-align:left;line-height:1.95}
+.footer-bottom{border-top:1px solid var(--line);padding-top:20px;margin-top:35px;text-align:center;font-size:10px;color:var(--color-text-light)}
+/* ЧАТ-БОТ */
+.chat-fab{position:fixed;right:24px;bottom:24px;z-index:120;width:58px;height:58px;border-radius:50%;background:var(--color-black);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(26,24,22,.35);transition:transform .25s var(--ease),background .3s}
+.chat-fab:hover{transform:translateY(-3px) scale(1.04);background:var(--color-caramel)}
+.chat-window{position:fixed;right:24px;bottom:94px;z-index:120;width:min(360px,calc(100vw - 32px));max-height:min(520px,70vh);display:flex;flex-direction:column;background:var(--glass);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid var(--glass-border);border-radius:22px;box-shadow:var(--shadow-deep);overflow:hidden;opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease)}
+.chat-window.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.chat-head{padding:16px 18px;background:var(--color-black);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.chat-head strong{font-size:14px}
+.chat-head span{font-size:11px;opacity:.7}
+.chat-head button{color:#fff;font-size:20px;line-height:1}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.chat-msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.5}
+.chat-msg.bot{background:rgba(255,255,255,.85);border:1px solid var(--glass-border);align-self:flex-start}
+.chat-msg.user{background:var(--color-caramel);color:#fff;align-self:flex-end}
+.chat-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.chat-quick button{font-size:12px;padding:7px 12px;border-radius:20px;border:1px solid var(--color-caramel);color:var(--color-text-dark);background:rgba(255,255,255,.7);transition:.25s}
+.chat-quick button:hover{background:var(--color-caramel);color:#fff}
+.chat-form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;border:1px solid var(--header-line);border-radius:20px;padding:9px 14px;font-size:13px;background:rgba(255,255,255,.8);outline:none}
+.chat-form input:focus{border-color:var(--color-caramel)}
+.chat-form button{padding:9px 16px;border-radius:20px;background:var(--color-black);color:#fff;font-size:12px}
+/* ТЕМНАЯ ТЕМА */
+body.dark-theme{--color-cream:#1A1816;--color-sand:#221F1C;--color-text-dark:#F4EFE9;--color-text-light:#A09A95;--line:rgba(255,255,255,.08);--header-line:rgba(255,255,255,.09);--glass:rgba(45,41,38,.72);--glass-border:rgba(255,255,255,.08);background:#1A1816;color:#F4EFE9}
+body.dark-theme header{background:rgba(26,24,22,.9);border-bottom-color:rgba(255,255,255,.08)}
+body.dark-theme nav a,body.dark-theme .logo{color:#F4EFE9}
+body.dark-theme nav a.active{color:var(--color-caramel)}
+body.dark-theme nav a.active::after{background-color:var(--color-caramel)}
+body.dark-theme .search-box{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
+body.dark-theme .search-box input{color:#F4EFE9}
+body.dark-theme .uiverse-btn{background:#F4EFE9;color:#1A1816}
+body.dark-theme .uiverse-btn:hover{color:#fff}
+body.dark-theme .site-footer{background:#161412;border-top:1px solid #33302D}
+body.dark-theme .footer-logo,body.dark-theme .footer-nav a,body.dark-theme .footer-contacts,body.dark-theme .footer-socials a{color:#F4EFE9}
+body.dark-theme .footer-bottom,body.dark-theme .footer-brand-text{color:#A09A95}
+body.dark-theme .footer-socials a:hover,body.dark-theme .footer-nav a:hover,body.dark-theme .footer-info a:hover{color:var(--color-caramel)}
+body.dark-theme .chat-msg.bot{background:rgba(60,56,52,.9);color:#F4EFE9}
+body.dark-theme .chat-form input{background:rgba(255,255,255,.08);color:#F4EFE9;border-color:rgba(255,255,255,.15)}
+body.dark-theme .bottom-banner{background:#221F1C}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width:1180px){
+header{padding:0 24px}
+nav ul{gap:12px}
+nav a{font-size:10px}
+.search-box{width:150px}
+.search-box:focus-within{width:180px}
+.intro,.catalog{padding-left:28px;padding-right:28px}
+}
+@media (max-width:1050px){
+.search-box{width:130px;padding:6px 10px}
+.search-box input{font-size:11px}
+.uiverse-btn{padding:8px 14px;font-size:11px}
+}
+/* Планшеты и мобильные: бургер-меню */
+@media (max-width:1024px){
+header{gap:12px}
+.header-right{margin-left:auto;gap:10px}
+.menu-toggle{display:flex !important;order:5;width:38px;height:38px}
+header nav#main-nav{
+display:none !important;position:absolute !important;
+top:80px !important;left:0 !important;right:0 !important;
+background:var(--color-cream) !important;padding:20px 24px !important;
+border-bottom:1px solid var(--line) !important;
+box-shadow:0 16px 40px rgba(62,58,45,.12) !important;
+max-height:calc(100vh - 80px) !important;overflow-y:auto !important;z-index:99 !important;
+}
+body.dark-theme header nav#main-nav{background:#1A1816 !important}
+header nav#main-nav.mobile-open{display:block !important}
+header nav#main-nav ul{display:flex !important;flex-direction:column !important;gap:16px !important;align-items:flex-start !important}
+header nav#main-nav a{font-size:14px !important;padding:6px 0 !important}
+.site-footer{padding-bottom:96px}
+}
+@media (max-width:900px){
+.rooms-grid{gap:38px 22px}
+}
+/* Мобильные */
+@media (max-width:800px){
+header{height:70px;padding:0 12px;gap:8px}
+.logo{font-size:28px}
+.header-right{gap:8px}
+header nav#main-nav{top:70px !important;max-height:calc(100vh - 70px) !important;padding:20px 16px !important}
+/* Поиск: иконка, раскрывается поверх шапки */
+.search-box{width:38px;height:38px;padding:0;justify-content:center;border-radius:50%;cursor:pointer}
+.search-box svg{width:16px;height:16px}
+.search-box input{width:0;flex:0 0 0;padding:0;font-size:16px}
+.search-box:focus-within{position:absolute;left:12px;right:12px;top:16px;width:auto;height:38px;padding:0 14px;justify-content:flex-start;border-radius:20px;z-index:5}
+.search-box:focus-within input{width:100%;flex:1}
+body.dark-theme .search-box:focus-within{background:#2A2623}
+header .uiverse-btn{height:38px;padding:0 14px;font-size:11px}
+header .uiverse-btn span{display:none}
+.theme-switch{width:38px;height:20px}
+.toggle-track::before{height:14px;width:14px;left:3px;bottom:3px}
+.theme-switch input:checked + .toggle-track::before{transform:translateX(18px)}
+/* Чат */
+.chat-fab{right:16px;bottom:16px;width:52px;height:52px}
+.chat-window{right:16px;bottom:78px;width:calc(100vw - 32px);max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px)}
+.chat-form input{font-size:16px}
+/* Контент */
+.intro{padding:112px 22px 38px}
+.intro::before,.intro::after{display:none}
+.intro-bottom{flex-direction:column;align-items:flex-start}
+.rooms-grid{gap:30px 16px}
+.room-info{flex-direction:column;gap:5px}
+.room-title{font-size:clamp(22px,4vw,30px)}
+.room-link{margin-top:2px}
+.catalog{padding:18px 22px 70px}
+.catalog-top{align-items:flex-start}
+.filters{gap:7px}
+.filter-button{padding:9px 13px;font-size:10px}
+.bottom-banner{margin:0 16px 55px;padding:48px 20px}
+/* Подвал */
+.site-footer{padding:44px 20px 96px}
+.footer-grid{grid-template-columns:1fr !important;text-align:left !important;gap:28px !important}
+.footer-logo-wrap{align-items:flex-start !important}
+.footer-nav{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;width:100%}
+.footer-nav a{font-size:13px;line-height:2}
+.footer-contacts{flex-direction:column !important;gap:16px !important;justify-content:flex-start !important;align-items:flex-start !important}
+.footer-info{text-align:left !important;font-size:13px}
+.footer-socials svg{width:24px;height:24px}
+.footer-bottom{margin-top:28px}
+}
+@media (max-width:520px){
+.intro{padding:98px 18px 34px}
+.intro h1{font-size:clamp(34px,10vw,43px)}
+.catalog{padding:16px 18px 64px}
+.rooms-grid{grid-template-columns:1fr;gap:30px}
+.room-image{aspect-ratio:1.28/1;border-radius:14px}
+.room-info{flex-direction:row;align-items:flex-start}
+.room-title{font-size:27px}
+.room-link{margin-top:5px;font-size:9px}
+.catalog-top{overflow-x:auto}
+.filters{flex-wrap:nowrap;min-width:max-content}
+.filter-button{white-space:nowrap}
+.bottom-banner{margin:0 12px 45px;padding:42px 18px}
+}
+@media (max-width:480px){
+header{padding:0 8px;gap:4px}
+.logo{font-size:22px}
+.header-right{gap:4px}
+.search-box{width:34px;height:34px}
+.search-box svg{width:14px;height:14px}
+header .uiverse-btn{height:34px;padding:0 10px;font-size:9px}
+.theme-switch{width:32px;height:18px}
+.toggle-track::before{height:12px;width:12px;left:3px;bottom:3px}
+.theme-switch input:checked + .toggle-track::before{transform:translateX(12px)}
+.menu-toggle{width:32px;height:32px;padding:6px}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<header id="siteHeader">
+    <a href="index.html" class="logo" aria-label="FrameSpace — главная">F</a>
+    <nav id="main-nav" aria-label="Основная навигация">
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="zaly.html">Залы</a></li>
+            <li><a href="price.html">Цены</a></li>
+            <li><a href="bron.html">Бронирование</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="portfolio.html">Портфолио</a></li>
+            <li><a href="team.html">Специалисты</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+    </nav>
+    <div class="header-right">
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="text" placeholder="Поиск..." id="site-search" aria-label="Поиск по сайту" autocomplete="off">
+        </div>
+        <a href="bron.html" class="uiverse-btn">Забронировать <span aria-hidden="true">↗</span></a>
+        <label class="theme-switch" title="Сменить тему">
+            <input type="checkbox" id="theme-toggle" aria-label="Тёмная тема">
+            <span class="toggle-track"></span>
+        </label>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    </div>
+</header>
+
+
+<section class="intro">
+    <ul class="breadcrumbs">
+        <li><a href="index.html">Главная</a></li>
+        <li><span class="separator">/</span></li>
+        <li class="current">Залы</li>
+    </ul>
+    <h1>Пространство<br>для твоих идей</h1>
+    <div class="intro-bottom">
+        <p class="intro-description">Шесть уникальных залов, созданных для вдохновения. Каждое пространство имеет собственный характер, атмосферу и возможности для съёмки.</p>
+    </div>
+</section>
+
+<main class="catalog">
+    <div class="catalog-top">
+        <div class="filters">
+            <button class="filter-button active" data-filter="all">Все залы</button>
+            <button class="filter-button" data-filter="light">Светлые</button>
+            <button class="filter-button" data-filter="interior">Интерьерные</button>
+            <button class="filter-button" data-filter="atmosphere">Атмосферные</button>
+        </div>
+    </div>
+    <div class="rooms-grid" id="roomsGrid">
+        <article class="room-card" data-category="light" data-name="белый циклорама светлый">
+            <a href="zaly-beely.html"><div class="room-image"><img src="img/зал белый 1.jpg" alt="Зал Белый — 40 м² с циклорамой" loading="lazy"><span class="room-arrow">↗</span></div></a>
+            <div class="room-info"><div><h2 class="room-title">Зал «Белый»</h2><p class="room-description">40 м² · Циклорама</p></div><a href="zaly-beely.html" class="room-link">Подробнее ↗</a></div>
+        </article>
+        <article class="room-card" data-category="interior" data-name="лофт кирпич интерьер">
+            <a href="zaly-loft.html"><div class="room-image"><img src="img/зал лофт 1.jpg" alt="Зал Лофт — 50 м² с кирпичной кладкой" loading="lazy"><span class="room-arrow">↗</span></div></a>
+            <div class="room-info"><div><h2 class="room-title">Зал «Лофт»</h2><p class="room-description">50 м² · Кирпич</p></div><a href="zaly-loft.html" class="room-link">Подробнее ↗</a></div>
+        </article>
+        <article class="room-card" data-category="light" data-name="журнальный арка светлый">
+            <a href="zaly-zhurnal.html"><div class="room-image"><img src="img/зал журнальный 1.jpg" alt="Зал Журнальный — 30 м² с аркой" loading="lazy"><span class="room-arrow">↗</span></div></a>
+            <div class="room-info"><div><h2 class="room-title">Зал «Журнальный»</h2><p class="room-description">30 м² · Арка</p></div><a href="zaly-zhurnal.html" class="room-link">Подробнее ↗</a></div>
+        </article>
+        <article class="room-card" data-category="interior" data-name="минимализм бетон интерьер">
+            <a href="zaly-minimalizm.html"><div class="room-image"><img src="img/зал минимализм 1.jpg" alt="Зал Минимализм — 35 м² с бетонными стенами" loading="lazy"><span class="room-arrow">↗</span></div></a>
+            <div class="room-info"><div><h2 class="room-title">Зал «Минимализм»</h2><p class="room-description">35 м² · Бетон</p></div><a href="zaly-minimalizm.html" class="room-link">Подробнее ↗</a></div>
+        </article>
+        <article class="room-card" data-category="light" data-name="пудровый текстиль светлый">
+            <a href="zal-pudrovy.html"><div class="room-image"><img src="img/зал пудровый 1.png" alt="Зал Пудровый — 25 м² с текстильным декором" loading="lazy"><span class="room-arrow">↗</span></div></a>
+            <div class="room-info"><div><h2 class="room-title">Зал «Пудровый»</h2><p class="room-description">25 м² · Текстиль</p></div><a href="zal-pudrovy.html" class="room-link">Подробнее ↗</a></div>
+        </article>
+        <article class="room-card" data-category="atmosphere" data-name="гранж темный атмосфера">
+            <a href="zal-granzh.html"><div class="room-image"><img src="img/зал гранж 1.png" alt="Зал Гранж — 25 м² с тёмным интерьером" loading="lazy"><span class="room-arrow">↗</span></div></a>
+            <div class="room-info"><div><h2 class="room-title">Зал «Гранж»</h2><p class="room-description">25 м² · Тёмный интерьер</p></div><a href="zal-granzh.html" class="room-link">Подробнее ↗</a></div>
+        </article>
+    </div>
+    <div class="no-results" id="noResults">Ничего не найдено</div>
+</main>
+
+<section class="bottom-banner">
+    <div class="eyebrow">Специальное предложение</div>
+    <h2>Забронируйте зал<br>прямо сейчас</h2>
+    <p>Администратор подтвердит бронь в течение 15 минут.<br>Максимальная длительность съёмки — 6 часов.</p>
+    <a href="bron.html" class="banner-button">Перейти к бронированию</a>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-logo-wrap">
+                <a href="index.html" class="footer-logo">F</a>
+                <div class="footer-brand-text">FRAMESPACE</div>
+            </div>
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="index.html">Главная</a>
+                <a href="zaly.html">Залы</a>
+                <a href="price.html">Цены</a>
+                <a href="bron.html">Бронирование</a>
+                <a href="services.html">Услуги</a>
+                <a href="portfolio.html">Портфолио</a>
+                <a href="team.html">Специалисты</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <div class="footer-contacts">
+                <div class="footer-socials">
+                    <a href="https://max.ru" target="_blank" title="MAX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+                    <a href="https://t.me/ваш_никнейм" target="_blank" title="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></a>
+                    <a href="https://vk.com/ваша_группа" target="_blank" title="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.343 1.264 2.143 1.824.605.423 1.064.33 1.064.33l2.137-.03s1.118-.07.588-.956c-.044-.073-.31-.656-1.593-1.86-1.341-1.257-1.162-1.054.454-3.234.984-1.324 1.378-2.132 1.255-2.478-.117-.329-.836-.242-.836-.242l-2.404.015s-.178-.025-.31.055c-.13.078-.212.263-.212.263s-.38 1.02-.888 1.887c-1.07 1.834-1.498 1.932-1.673 1.819-.415-.269-.311-1.084-.311-1.663 0-1.81.272-2.565-.533-2.76-.267-.064-.463-.106-1.144-.113-.874-.01-1.614.003-2.033.208-.279.137-.495.442-.364.46.162.022.528.1.723.364.25.34.242 1.106.242 1.106s.143 2.13-.337 2.393c-.33.182-.783-.19-1.756-1.893-.497-.863-.872-1.818-.872-1.818s-.072-.178-.202-.273c-.157-.115-.376-.151-.376-.151l-2.283.015s-.343.01-.469.16c-.112.134-.008.41-.008.41s1.788 4.205 3.813 6.323c1.857 1.94 3.966 1.812 3.966 1.812h.957z"/></svg></a>
+                </div>
+                <div class="footer-info">
+                    <p><a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+                    <p><a href="mailto:foto.ufa@gmail.com">foto.ufa@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>Политика конфиденциальности &copy; 2026 Фотостудия FrameSpace.</p></div>
+    </div>
+</footer>
+
+<button class="chat-fab" id="chatFab" type="button" aria-label="Открыть чат-бота" aria-expanded="false">💬</button>
+<div class="chat-window" id="chatWindow" role="dialog" aria-label="Чат-бот FrameSpace" aria-modal="false">
+    <div class="chat-head">
+        <div><strong>Ассистент FRAMESPACE</strong><br><span>онлайн 24/7</span></div>
+        <button id="chatClose" type="button" aria-label="Закрыть чат">×</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+        <div class="chat-msg bot">Здравствуйте! 👋 Я помогу выбрать зал и оформить бронь. Что вас интересует?</div>
+    </div>
+    <div class="chat-quick" id="chatQuick">
+        <button type="button" data-q="Сколько стоит съёмка?">Сколько стоит съёмка?</button>
+        <button type="button" data-q="Как забронировать зал?">Как забронировать?</button>
+        <button type="button" data-q="Во сколько вы работаете?">Режим работы</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Напишите сообщение..." aria-label="Сообщение чат-боту">
+        <button type="submit">Отправить</button>
+    </form>
+</div>
+
+<script>
+/* Активная страница в шапке и в подвале */
+(function highlightActive(){
+    const path = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('#main-nav a, .footer-nav a').forEach(link => {
+        const href = link.getAttribute('href'); if (!href) return;
+        if (href.split('/').pop() === path) {
+            link.classList.add('active');
+            link.setAttribute('aria-current','page');
+        }
+    });
+})();
+
+/* Меню */
+const menuToggle = document.getElementById('menu-toggle');
+const mainNav = document.getElementById('main-nav');
+if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', e => {
+        e.stopPropagation();
+        const opened = mainNav.classList.toggle('mobile-open');
+        menuToggle.setAttribute('aria-expanded', String(opened));
+    });
+    mainNav.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+        mainNav.classList.remove('mobile-open');
+        menuToggle.setAttribute('aria-expanded','false');
+    }));
+    document.addEventListener('click', e => {
+        if (mainNav.classList.contains('mobile-open') && !mainNav.contains(e.target) && !menuToggle.contains(e.target)) {
+            mainNav.classList.remove('mobile-open');
+            menuToggle.setAttribute('aria-expanded','false');
+        }
+    });
+}
+
+/* Тень шапки */
+const header = document.getElementById('siteHeader');
+function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 12); }
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* Тема */
+const themeToggle = document.getElementById('theme-toggle');
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-theme');
+    if (themeToggle) themeToggle.checked = true;
+}
+if (themeToggle) themeToggle.addEventListener('change', () => {
+    document.body.classList.toggle('dark-theme', themeToggle.checked);
+    localStorage.setItem('theme', themeToggle.checked ? 'dark' : 'light');
+});
+
+/* Фильтры + поиск */
+const siteSearch = document.getElementById('site-search');
+const filterButtons = document.querySelectorAll('.filter-button');
+const roomCards = document.querySelectorAll('.room-card');
+const noResults = document.getElementById('noResults');
+let currentFilter = 'all';
+
+function applyFilter() {
+    const query = siteSearch ? siteSearch.value.trim().toLocaleLowerCase('ru') : '';
+    let visible = 0;
+    roomCards.forEach(card => {
+        const hay = (card.dataset.name + ' ' + card.innerText).toLocaleLowerCase('ru');
+        const ok = (currentFilter === 'all' || card.dataset.category === currentFilter) && hay.includes(query);
+        card.style.display = ok ? '' : 'none';
+        if (ok) visible++;
+    });
+    if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
+}
+filterButtons.forEach(btn => btn.addEventListener('click', () => {
+    filterButtons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+    btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
+    currentFilter = btn.dataset.filter; applyFilter();
+}));
+if (siteSearch) siteSearch.addEventListener('input', applyFilter);
+
+/* Подхват поиска при переходе с других страниц (?q=...) */
+const urlQuery = new URLSearchParams(location.search).get('q');
+if (urlQuery && siteSearch) {
+    siteSearch.value = urlQuery;
+    applyFilter();
+}
+
+/* Раскрытие поиска по тапу на мобильном */
+const searchBox = document.querySelector('.search-box');
+if (searchBox && siteSearch) {
+    searchBox.addEventListener('click', () => siteSearch.focus());
+    siteSearch.addEventListener('keydown', e => { if (e.key === 'Escape') siteSearch.blur(); });
+}
+
+/* Чат-бот */
+const chatFab = document.getElementById('chatFab');
+const chatWindow = document.getElementById('chatWindow');
+const chatClose = document.getElementById('chatClose');
+const chatBody = document.getElementById('chatBody');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatQuick = document.getElementById('chatQuick');
+
+function toggleChat(open) {
+    chatWindow.classList.toggle('open', open);
+    chatFab.setAttribute('aria-expanded', String(open));
+}
+chatFab.addEventListener('click', () => toggleChat(!chatWindow.classList.contains('open')));
+chatClose.addEventListener('click', () => toggleChat(false));
+
+function addMsg(text, who='bot') {
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + who;
+    div.textContent = text;
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+function botReply(q) {
+    const t = q.toLowerCase();
+    if (t.includes('работ') || t.includes('режим') || t.includes('во сколько')) return 'Студия работает ежедневно с 9:00 до 21:00 (12 часов в день).';
+    if (t.includes('стоим') || t.includes('цен') || t.includes('сколько')) return 'Аренда зала — от 2000 до 3000 ₽/час. Точные цены смотрите на странице «Цены».';
+    if (t.includes('брон') || t.includes('забронир')) return 'Перейдите на страницу «Бронирование» или оставьте заявку здесь — подтвердим дату в течение 15 минут.';
+    if (t.includes('зал')) return 'У нас 6 залов площадью от 25 до 50 м² с панорамными окнами и Profoto.';
+    return 'Спасибо! Передал вопрос администратору — ответим в течение 15 минут. Или позвоните: +7 (900) 000-00-00.';
+}
+function handleSend(text) {
+    if (!text.trim()) return;
+    addMsg(text, 'user');
+    chatInput.value = '';
+    setTimeout(() => addMsg(botReply(text), 'bot'), 400);
+}
+chatForm.addEventListener('submit', e => { e.preventDefault(); handleSend(chatInput.value); });
+chatQuick.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (btn) handleSend(btn.dataset.q);
+});
+</script>
+</body>
+</html>
